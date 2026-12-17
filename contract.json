@@ -1,0 +1,41 @@
+{
+  "claim_id": "SG05",
+  "mathematics": {
+    "assertion_tested": "Reduced and complete mass-corner minima agree within 1e-7",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "ten deterministic cases in robust.py"
+    ],
+    "bounds": {
+      "max_boxes": 8,
+      "directions": 2
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "execution_artifacts": [
+    "bridge.py",
+    "robust.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

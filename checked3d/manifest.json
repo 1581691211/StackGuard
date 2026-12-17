@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "claim_id": "SG06",
+  "repository": {
+    "commit": "719e72b3a5c34c68840e27ed863ab6a88a09f1fa",
+    "dirty": true
+  },
+  "command": [
+    "sh",
+    "-ec",
+    "python3 test3d.py && python3 robust.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Single box inclusion, invalid layouts, planar equivalence, rotation and nested bounds within 1e-7, V05 regression",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "test3d.py fixtures and robust.py cases"
+    ],
+    "bounds": {
+      "3d_max_boxes": 3,
+      "bridge_directions": 24,
+      "single_directions": 72,
+      "2d_max_boxes": 8
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-17T15:44:11.862491+00:00",
+    "runtime_seconds": 4.442856,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "bridge.py",
+    "robust.py",
+    "contact3d.py",
+    "test3d.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "bridge.py",
+      "sha256": "3300f941c77156238233b2919c1c5156fd4543cac3cf032cbff434898e7946bf",
+      "sha256_after": "3300f941c77156238233b2919c1c5156fd4543cac3cf032cbff434898e7946bf"
+    },
+    {
+      "path": "robust.py",
+      "sha256": "b5e1fb165246533e7e9383d8b1fa46d7c9cdd93f9a91e8891484d64b7e605256",
+      "sha256_after": "b5e1fb165246533e7e9383d8b1fa46d7c9cdd93f9a91e8891484d64b7e605256"
+    },
+    {
+      "path": "contact3d.py",
+      "sha256": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587",
+      "sha256_after": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587"
+    },
+    {
+      "path": "test3d.py",
+      "sha256": "08e0b8dfe866b8c2bd0b6e8d22af4bd1842a49b4f3ebff75839237de95b590c6",
+      "sha256_after": "08e0b8dfe866b8c2bd0b6e8d22af4bd1842a49b4f3ebff75839237de95b590c6"
+    }
+  ],
+  "output_directory": "checked3d",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "checked3d/stdout.txt",
+      "sha256": "67976dcee86a13f92b1e7afb10d87d2fa7f94ea373371d0d3e794da8f0654d05",
+      "kind": "log"
+    },
+    {
+      "path": "checked3d/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

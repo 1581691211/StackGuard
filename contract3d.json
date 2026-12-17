@@ -1,0 +1,45 @@
+{
+  "claim_id": "SG06",
+  "mathematics": {
+    "assertion_tested": "Single box inclusion, invalid layouts, planar equivalence, rotation and nested bounds within 1e-7, V05 regression",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "test3d.py fixtures and robust.py cases"
+    ],
+    "bounds": {
+      "3d_max_boxes": 3,
+      "bridge_directions": 24,
+      "single_directions": 72,
+      "2d_max_boxes": 8
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "execution_artifacts": [
+    "bridge.py",
+    "contact3d.py",
+    "test3d.py",
+    "robust.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

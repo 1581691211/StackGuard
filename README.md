@@ -1,3 +1,14 @@
+# StackGuard v0.6 | 3D contact equilibrium
+
+Run `python3 test3d.py` and `python3 robust.py` for the planar regression. Dependencies below. See checked3d/stdout.txt and contract3d.json. The manifest refers to the local audit workspace before publication.
+
+Use contact3d.bracket(boxes, masses, mu, angle, sides=32). Box coordinates are opposite lower/upper corners in metres. Angles are degrees from +x toward +y for pallet acceleration. The return values bound the ideal circular-cone capacity in units of g, subject to LP tolerances. The inner polygon uses inscribed force rays. The outer polygon uses rotated rays scaled by sec(pi/sides). Each horizontal contact patch uses four corner forces with equal and opposite reactions. Every body balances three forces and three moments. Rest equilibrium is checked separately.
+
+Only rigid axis-aligned boxes with centered mass, horizontal supports, common Coulomb coefficient, unlimited level floor and no side forces. Geometry tolerance 1e-10 m. No dynamics, robot, MATLAB, arbitrary rotation, 3D interval mass reduction or real transport certification. AI assisted implementation, test design and review.
+
+## Bridge benchmark
+Extending the V04 bridge along y reproduces its x thresholds. Holding top width at 0.8 m and changing its lateral centre from 0 to +0.1 m moves +y capacity from 0.50 to 0.55 g and -y from 0.50 to 0.45 g. Equal masses across layouts (1,1,2 kg), synthetic mu=1.5. This is a directional trade-off. The 24-direction sweep is discrete. Global COM places an upper bound of 0.45 g in -y for the offset case, consistent with the LP.
+
 # StackGuard v0.5
 Planar quasi-static pallet stability research prototype for MathWorks #254. No dynamic safety guarantee, no MATLAB integration yet.
 

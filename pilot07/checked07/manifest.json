@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "claim_id": "SG07",
+  "repository": {
+    "commit": "40477bee63648599024aa69ff156039a2f8e979a",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "online.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Bounded, non-overlapping layouts and eight-direction capacities on identical prefixes",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "CASES in online.py"
+    ],
+    "bounds": {
+      "sequences": 6,
+      "policies": 3,
+      "max_boxes": 6
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-17T15:46:56.912557+00:00",
+    "runtime_seconds": 4.732485,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 120.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "online.py",
+    "contact3d.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "online.py",
+      "sha256": "6448d92e20450c6c546c465e8c1bf017523cf3acfb970882b151d6e4c2001c0f",
+      "sha256_after": "6448d92e20450c6c546c465e8c1bf017523cf3acfb970882b151d6e4c2001c0f"
+    },
+    {
+      "path": "contact3d.py",
+      "sha256": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587",
+      "sha256_after": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587"
+    }
+  ],
+  "output_directory": "checked07",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "checked07/stdout.txt",
+      "sha256": "b4bc565cd5d50f774214892dcde852f61951503c83737e6a65ce2ef568fa71ab",
+      "kind": "log"
+    },
+    {
+      "path": "checked07/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

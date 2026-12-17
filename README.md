@@ -1,3 +1,13 @@
+# StackGuard v0.7 | Online grid placement
+
+Python research benchmark. Run python3 online.py for JSON lines, python3 summary07.py to summarize the archived test07/stdout.txt. Cases 1-6 are development orders. Cases 7-18 shuffle the same six known items with Python seed 254. No robot trajectory, dynamic test or uncertain mass optimization.
+
+Each item arrives once. Allow two horizontal orientations, vertical lowering on a 4 x 3 grid (0.2 m cells), maximum six layers of grid height. Require 60% support and static equilibrium. Stop on first rejection. All policies prioritize the lowest landing surface. Corner breaks ties by y then x. Edge maximizes support first, then uses that tie break. Guard scores the worst of four axial directions using an 8-sided inner friction cone before applying edge rules. Evaluation uses eight directions and 16 sides at common prefix length. All three policies placed every requested item in this run.
+
+On 12 shuffled orders, mean minimum capacity in g was 0.32357 (corner), 0.34175 (edge), 0.36391 (guard). Guard beat edge on four and tied on eight at 1e-7 tolerance. Case 13 contributes about 63% of aggregate gain. Small synthetic benchmark with shared LP evaluation. No broad performance claim.
+
+Pilot07 (directory pilot07) preserves the earlier centering tie break which stranded two sequences after one box. The change was informed by those six cases. AI assisted design, implementation and reporting.
+
 # StackGuard v0.6 | 3D contact equilibrium
 
 Run `python3 test3d.py` and `python3 robust.py` for the planar regression. Dependencies below. See checked3d/stdout.txt and contract3d.json. The manifest refers to the local audit workspace before publication.

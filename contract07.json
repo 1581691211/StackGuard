@@ -1,0 +1,42 @@
+{
+  "claim_id": "SG07",
+  "mathematics": {
+    "assertion_tested": "Bounded, non-overlapping layouts and eight-direction capacities on identical prefixes",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "CASES plus 12 shuffled orders in online.py"
+    ],
+    "bounds": {
+      "sequences": 18,
+      "policies": 3,
+      "max_boxes": 6
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "execution_artifacts": [
+    "online.py",
+    "contact3d.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random.sample",
+    "seed": 254
+  }
+}

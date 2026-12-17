@@ -1,0 +1,43 @@
+{
+  "claim_id": "SG07stress",
+  "mathematics": {
+    "assertion_tested": "Three frozen policy layouts satisfy geometry checks. Compare edge and guard on their paired prefix.",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "stress.py cases"
+    ],
+    "bounds": {
+      "sequences": 96,
+      "policies": 3,
+      "max_boxes": 8
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "execution_artifacts": [
+    "stress.py",
+    "online.py",
+    "contact3d.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "random.Random choice and randint",
+    "seed": 25408
+  }
+}

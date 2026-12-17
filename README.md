@@ -1,3 +1,11 @@
+# StackGuard v0.7.1 | Preserving room for future boxes
+
+This is a second policy, not a replacement. Run python3 stress.py for frozen V0.7 and python3 reserve.py for validation. Both print JSON lines (7 processes). Run stress_summary.py and compare071.py to summarize the archived logs. Contract and manifest pairs: stress.json / stress07, reserve.json / test071. Local audit revisions differ from GitHub snapshots.
+
+Seed 25408: 96 synthetic orders, 48 each of length six and eight. Stop at first rejection. Guard loaded 470 boxes vs 479 for Edge. In case 15 the third placement improved prefix capacity from 0.54545 to 0.66667 g but split the floor available to the next box. Guard accepted only three of six. Reserve requires the largest clear rectangular area on the landing plane to be at least as large as after the Edge choice on the same current stack. It uses no future items. It packs all six in case 15. Free area does not guarantee support or future fit.
+
+Fresh seed 7254, same distribution, 96 other orders, 672 items. Exclude case 15 replay. Edge / Guard / Reserve loaded 455 / 451 / 455. Each finished 23 orders. Compare eight-direction inner capacities on the shortest shared prefix of each order. Means 0.38653 / 0.40169 / 0.39271 g. Reserve tied Edge in count on every order, won 10 and tied 86 in capacity at tolerance 1e-7. Against Guard it gained boxes twice but lost capacity nine times. On 23 common completions the means are 0.30622 / 0.32382 / 0.31262 g. These are synthetic single-pallet results with a shared quasi-static evaluator. Volume, dynamic transport and industrial throughput are not inferred. AI assisted counterexample interpretation, policy implementation and tests.
+
 # StackGuard v0.7 | Online grid placement
 
 Python research benchmark. Run python3 online.py for JSON lines, python3 summary07.py to summarize the archived test07/stdout.txt. Cases 1-6 are development orders. Cases 7-18 shuffle the same six known items with Python seed 254. No robot trajectory, dynamic test or uncertain mass optimization.

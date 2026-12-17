@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "claim_id": "SG07stress",
+  "repository": {
+    "commit": "46101d86a42b70a48571d2b7f60eb544404d8711",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "stress.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Three frozen policy layouts satisfy geometry checks. Compare edge and guard on their paired prefix.",
+    "coefficient_domain": "float64",
+    "conventions": "positive pallet acceleration, g=1",
+    "inputs": [
+      "stress.py cases"
+    ],
+    "bounds": {
+      "sequences": 96,
+      "policies": 3,
+      "max_boxes": 8
+    },
+    "non_claims": [
+      "no dynamics or robot execution"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "random.Random choice and randint",
+    "seed": 25408
+  },
+  "run": {
+    "started_at": "2026-12-17T15:49:14.617554+00:00",
+    "runtime_seconds": 12.026573,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 240.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": 8,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "stress.py",
+    "online.py",
+    "contact3d.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "stress.py",
+      "sha256": "beb59ed1e91e0f4c69dfc2a59975a99fcf31b85a6c14b22f272fb42fb03e84c3",
+      "sha256_after": "beb59ed1e91e0f4c69dfc2a59975a99fcf31b85a6c14b22f272fb42fb03e84c3"
+    },
+    {
+      "path": "online.py",
+      "sha256": "75b95c29d4d017a4df6632eaf1596300514db1ab51531e44154dd6da01390f4a",
+      "sha256_after": "75b95c29d4d017a4df6632eaf1596300514db1ab51531e44154dd6da01390f4a"
+    },
+    {
+      "path": "contact3d.py",
+      "sha256": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587",
+      "sha256_after": "d01fc8509852674958585e6004d64314351d7c40da773755c49163013a3c9587"
+    }
+  ],
+  "output_directory": "stress07",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "stress07/stdout.txt",
+      "sha256": "39ba3faac7e4a680b070643a101ea80d7563a6695458627de68b042a86564f92",
+      "kind": "log"
+    },
+    {
+      "path": "stress07/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

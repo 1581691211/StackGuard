@@ -43,3 +43,8 @@ Consequently the minimum over corners with all such masses low is also feasible 
 10 fixed geometries or parameter sets, both directions. Compare to full enumeration within 1e-7. Timings are single runs, reduced first, and do not establish general speedups. Both methods share the LP backend. See checked/stdout.txt for the counts and values. The span cases are friction limited. No novelty claim.
 
 Generative AI assisted with derivation, implementation, review and test selection. Independent review and physical validation remain pending.
+
+## V0.8 offline diagnosis
+Run `python3 diagnose08.py > diagnosis08.jsonl`, then `python3 report08.py`.
+Among 73 incomplete Reserve orders, 16 exceed volume and 28 others have no supported path even before equilibrium checks (fixed sequence, integer grid, horizontal rotation, vertical drop, 60% support). The skyline determines all future geometric options at a fixed depth. The other 29 have replayable witnesses passing equilibrium at every step. Together with 23 completed orders, exactly 52/96 can finish under these assumptions with full foresight. This is an offline ceiling, not an online result.
+First witnesses only: 23/29 reach 0.2 g final eight-direction quasi-static capacity (exploratory threshold, no safety claim), minimum 0.07296 g. Future experiment: sample possible continuations using training orders only, rank placements by simulated completion and capacity, compare with empirical sampling on new seeds. Never feed actual future boxes into the online policy.

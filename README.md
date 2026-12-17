@@ -53,3 +53,7 @@ First witnesses only: 23/29 reach 0.2 g final eight-direction quasi-static capac
 Run `python3 pilot09.py > pilot09.jsonl` then `python3 report09.py`.
 Seed 90254, 96 IID synthetic orders (includes the initial 32 pilot orders), 672 boxes. Columns are Reserve, uniform, empirical. Forecasts sample 36 hypothetical next shapes including height using shared random quantiles, from 18 equiprobable types or frequencies in seed 25408. At Reserve's landing height maximize hypothetical next geometric fit, preferring Reserve on ties. Current placements require rest equilibrium. This can override Reserve's room and stability preferences. No future mass or actual suffix used.
 Boxes 472/485/485, completions 33/36/36, mean eight-direction capacity on shortest shared order prefixes 0.35073/0.34378/0.34378 g. Exploratory single seed. No evidence here for learned sequence prediction. Test a capacity floor and correlated orders separately before model training.
+
+## V1.0 correlated pilot
+Run python3 correlated.py > correlated.jsonl then python3 report10.py.
+96 train and 96 test orders (1001/1002). Copy previous footprint with probability .65, otherwise redraw uniformly. Reserve, unconditional history, conditional history by current footprint, and conditional with local four-direction score veto. Boxes 503/507/509/509, completions 42/43/44/44. The veto does not guarantee improved eight-direction shared-prefix capacity. Single synthetic seed, no industrial claim.

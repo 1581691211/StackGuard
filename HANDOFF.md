@@ -9,6 +9,10 @@
 - 本机 TriBody 已验证运行。Gemini 通过本地 `agy` 完成第一、二轮查新及压力场景生成，Muse 通过独立桌面会话完成第一轮创新评审（第二轮任务已提交、回复待读取），DeepSeek Harness 完成独立数学审计。主负责人复核报告 `coordination/lead_math_review_v10.md` 记录了接受与更正之处，并得到 Gemini 独立确认候选单位增量载荷充分条件。三方任务保存在 `coordination/`。
 - 已完成 `experiments/v10_math_audit` 小规模实验。48 组解析地箱削减比较与完整角点一致；32 组单位增量削减实验中，含筛选成本的总 LP 为 368 次（完整 2176、地箱 696、连通分解地箱 472），混合结果已归档。以该方法作为 V1.0 候选数学方向，需在独立布局上验证、结合外锥及可用的 MATLAB/Simulink 环境实现动态与决策验证。V0.9 核心策略仍为有效基线。先前 36 次开环生成排列测试未超越确定性排序的最坏装载数，暂缓扩大；后续生成式 AI 优先用于可复验的力学反例、动态场景和校准闭环。
 - Claude Opus 5.5 已通过本机 Antigravity 完成第一次数学关口审稿（TriBody 正常额度一次），确认削减证明，建议定位为全向不确定加速度域及动态校准的求解引理。独立复核 `coordination/lead_claude_gate_review.md`，并补做静止不可行质量角点与零裕度边界验证。其意见已纳入研究方向，不宣称单独数学创新或正式 V1.0 通过。
+- 已完成独立保持集验证与 **MATLAB Online R2026b Update 2 / Simulink 实测对表**（见 `experiments/v10_independent/README.md` 和 `matlab/README.md`）：
+  - 10 组独立几何（种子 `2026121801`）在 0° 与 11.25° 偏移网格共 256 方向上，5 种精确方法与全枚举 0 误差（≤1e-7 g），732 个原始单位载荷见证解重放残差 ≤8.88e-16，每网格 1,280 个圆锥 SOCP（CVXPY/Clarabel）角点 0 非最优且全部被内外锥夹逼（≤2e-6 g）；两例局部静止失效均一致拒绝。但需如实记录：`split_ground`（1,664 LP，9.94–11.43 s）在此独立集上优于 `unit`（2,312–2,348 LP）与 `split_unit`（2,184–2,220 LP）。
+  - 单箱切向弹-粘塑性代理模型已在真实 **MATLAB Online R2026b Update 2 + Simulink** 构建 `.slx` 并全量实测：29 组冻结用例（`max |ΔF|=2.884e-4 N`、`max |Δpeak_slip|=4.441e-8 m`）与 48 组交变激励等预算压力用例（`max |ΔF|=2.079e-4 N`、`max |Δpeak_slip|=2.908e-7 m`）与 Python 参考解亚微米级一致；48 组亚静态交变激励全部起始滑移但均未超 5 mm 失效阈值（两设定下 Gemini 6 次预算最大滑移 3.960/1.715 mm，高于物理规则/自适应 3.771/1.644 mm 与随机 3.101/1.514 mm，属单轴合成开发结果）。
+  - **关键环境突破**：实测 `ver` 确认校园许可下 MATLAB Online R2026b 已包含 **`Simscape Multibody`、`Robotics System Toolbox`、`Simulink 3D Animation`、`Optimization Toolbox`、`Global Optimization Toolbox`、`Stateflow`** 等全套工具箱，下一阶段可直接推进 3D 多箱 Simscape 接触/倾覆动态验证及 #254 官方闭环接入。V0.9 仍为当前有效在线策略基线。
 - 之前的候选方向已收敛为 StackGuard，暂时不重新海选赛题。围绕在线码垛、运输稳定性与生成式 AI 的自然结合推进。
 
 ## 研究主线与证据

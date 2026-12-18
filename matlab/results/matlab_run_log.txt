@@ -1,0 +1,208 @@
+-------------------------------------------------------------------------------------
+MATLAB 版本: 26.2.0.3468271 (R2026b) Update 2
+MATLAB 许可证编号: <redacted>
+操作系统: Linux 7.0.0-1017-aws #18-Ubuntu SMP PREEMPT Tue Oct 27 20:48:19 UTC 2026 x86_64
+Java 版本: Java is not loaded
+-------------------------------------------------------------------------------------
+MATLAB                                                版本 26.2             (R2026b)
+Simulink                                              版本 26.2             (R2026b)
+3D Scenarios                                          版本 26.2             (R2026b)
+5G Toolbox                                            版本 26.2             (R2026b)
+6G Exploration Library for 5G Toolbox                 版本 26.2.4           (R2026b)
+AUTOSAR Blockset                                      版本 26.2             (R2026b)
+Aerospace Blockset                                    版本 26.2             (R2026b)
+Aerospace Toolbox                                     版本 26.2             (R2026b)
+Antenna Toolbox                                       版本 26.2             (R2026b)
+Audio Toolbox                                         版本 26.2             (R2026b)
+Automated Driving Toolbox                             版本 26.2             (R2026b)
+Bioinformatics Toolbox                                版本 26.2             (R2026b)
+Bluetooth Toolbox                                     版本 26.2             (R2026b)
+C2000 Microcontroller Blockset                        版本 26.2             (R2026b)
+Communications Toolbox                                版本 26.2             (R2026b)
+Computer Vision Toolbox                               版本 26.2             (R2026b)
+Control System Toolbox                                版本 26.2             (R2026b)
+Curve Fitting Toolbox                                 版本 26.2             (R2026b)
+DDS Blockset                                          版本 26.2             (R2026b)
+DSP HDL Toolbox                                       版本 26.2             (R2026b)
+DSP System Toolbox                                    版本 26.2             (R2026b)
+Data Acquisition Toolbox                              版本 26.2             (R2026b)
+Database Toolbox                                      版本 26.2             (R2026b)
+Datafeed Toolbox                                      版本 26.2             (R2026b)
+Deep Learning HDL Toolbox                             版本 26.2             (R2026b)
+Deep Learning Toolbox                                 版本 26.2             (R2026b)
+Econometrics Toolbox                                  版本 26.2             (R2026b)
+Embedded Coder                                        版本 26.2             (R2026b)
+Financial Instruments Toolbox                         版本 26.2             (R2026b)
+Financial Toolbox                                     版本 26.2             (R2026b)
+Fixed-Point Designer                                  版本 26.2             (R2026b)
+Fuzzy Logic Toolbox                                   版本 26.2             (R2026b)
+GPU Coder                                             版本 26.2             (R2026b)
+Global Optimization Toolbox                           版本 26.2             (R2026b)
+HDL Coder                                             版本 26.2             (R2026b)
+HDL Verifier                                          版本 26.2             (R2026b)
+Image Acquisition Toolbox                             版本 26.2             (R2026b)
+Image Processing Toolbox                              版本 26.2             (R2026b)
+Industrial Communication Toolbox                      版本 26.2             (R2026b)
+Instrument Control Toolbox                            版本 26.2             (R2026b)
+LTE Toolbox                                           版本 26.2             (R2026b)
+MATLAB Coder                                          版本 26.2             (R2026b)
+MATLAB Compiler                                       版本 26.2             (R2026b)
+MATLAB Compiler SDK                                   版本 26.2             (R2026b)
+MATLAB Copilot                                        版本 26.2             (R2026b)
+MATLAB Report Generator                               版本 26.2             (R2026b)
+MATLAB Test                                           版本 26.2             (R2026b)
+Mapping Toolbox                                       版本 26.2             (R2026b)
+Medical Imaging Toolbox                               版本 26.2             (R2026b)
+Mixed-Signal Blockset                                 版本 26.2             (R2026b)
+Model Predictive Control Toolbox                      版本 26.2             (R2026b)
+Model-Based Calibration Toolbox                       版本 26.2             (R2026b)
+Motor Control Blockset                                版本 26.2             (R2026b)
+Navigation Toolbox                                    版本 26.2             (R2026b)
+Optimization Toolbox                                  版本 26.2             (R2026b)
+Parallel Computing Toolbox                            版本 26.2             (R2026b)
+Partial Differential Equation Toolbox                 版本 26.2             (R2026b)
+Phased Array System Toolbox                           版本 26.2             (R2026b)
+Point Cloud Toolbox                                   版本 26.2             (R2026b)
+Powertrain Blockset                                   版本 26.2             (R2026b)
+Predictive Maintenance Toolbox                        版本 26.2             (R2026b)
+RF Blockset                                           版本 26.2             (R2026b)
+RF PCB Toolbox                                        版本 26.2             (R2026b)
+RF Toolbox                                            版本 26.2             (R2026b)
+ROS Toolbox                                           版本 26.2             (R2026b)
+Radar Toolbox                                         版本 26.2             (R2026b)
+Raspberry Pi Blockset                                 版本 26.2             (R2026b)
+Reinforcement Learning Toolbox                        版本 26.2             (R2026b)
+Requirements Toolbox                                  版本 26.2             (R2026b)
+Risk Management Toolbox                               版本 26.2             (R2026b)
+Robotics System Toolbox                               版本 26.2             (R2026b)
+Robust Control Toolbox                                版本 26.2             (R2026b)
+Room Acoustics Simulation                             版本 26.2             (R2026b)
+STM32 Microcontroller Blockset                        版本 26.2             (R2026b)
+Satellite Communications Toolbox                      版本 26.2             (R2026b)
+Sensor Fusion and Tracking Toolbox                    版本 26.2             (R2026b)
+SerDes Toolbox                                        版本 26.2             (R2026b)
+Signal Integrity Toolbox                              版本 26.2             (R2026b)
+Signal Processing Toolbox                             版本 26.2             (R2026b)
+SimBiology                                            版本 26.2             (R2026b)
+SimEvents                                             版本 26.2             (R2026b)
+Simscape                                              版本 26.2             (R2026b)
+Simscape Battery                                      版本 26.2             (R2026b)
+Simscape Driveline                                    版本 26.2             (R2026b)
+Simscape Electrical                                   版本 26.2             (R2026b)
+Simscape Fluids                                       版本 26.2             (R2026b)
+Simscape Multibody                                    版本 26.2             (R2026b)
+Simulink 3D Animation                                 版本 26.2             (R2026b)
+Simulink Check                                        版本 26.2             (R2026b)
+Simulink Code Inspector                               版本 26.2             (R2026b)
+Simulink Coder                                        版本 26.2             (R2026b)
+Simulink Compiler                                     版本 26.2             (R2026b)
+Simulink Control Design                               版本 26.2             (R2026b)
+Simulink Copilot                                      版本 26.2             (R2026b)
+Simulink Coverage                                     版本 26.2             (R2026b)
+Simulink Design Optimization                          版本 26.2             (R2026b)
+Simulink Design Verifier                              版本 26.2             (R2026b)
+Simulink Desktop Real-Time                            版本 26.2             (R2026b)
+Simulink FMU Builder                                  版本 26.2             (R2026b)
+Simulink Fault Analyzer                               版本 26.2             (R2026b)
+Simulink PLC Coder                                    版本 26.2             (R2026b)
+Simulink Real-Time                                    版本 26.2             (R2026b)
+Simulink Report Generator                             版本 26.2             (R2026b)
+Simulink Test                                         版本 26.2             (R2026b)
+SoC Blockset                                          版本 26.2             (R2026b)
+Stateflow                                             版本 26.2             (R2026b)
+Statistics and Machine Learning Toolbox               版本 26.2             (R2026b)
+Symbolic Math Toolbox                                 版本 26.2             (R2026b)
+System Composer                                       版本 26.2             (R2026b)
+System Identification Toolbox                         版本 26.2             (R2026b)
+Text Analytics Toolbox                                版本 26.2             (R2026b)
+UAV Toolbox                                           版本 26.2             (R2026b)
+Vehicle Dynamics Blockset                             版本 26.2             (R2026b)
+Vehicle Network Toolbox                               版本 26.2             (R2026b)
+Vision HDL Toolbox                                    版本 26.2             (R2026b)
+Visual Inspection Toolbox                             版本 26.2             (R2026b)
+WLAN Toolbox                                          版本 26.2             (R2026b)
+Wavelet Toolbox                                       版本 26.2             (R2026b)
+Wireless HDL Toolbox                                  版本 26.2             (R2026b)
+Wireless Network Toolbox                              版本 26.2             (R2026b)
+Wireless Testbench                                    版本 26.2             (R2026b)
+analytic_fast: peak slip 0.000000 mm, force/Fy 0.392584
+analytic_slow: peak slip 0.000000 mm, force/Fy 0.237169
+ramp_0.55_0.015_0.03: peak slip 0.029833 mm, force/Fy 1.007259
+ramp_0.55_0.015_0.15: peak slip 0.000000 mm, force/Fy 0.894190
+ramp_0.55_0.1_0.03: peak slip 0.000000 mm, force/Fy 0.564560
+ramp_0.55_0.1_0.15: peak slip 0.000000 mm, force/Fy 0.593101
+ramp_0.55_0.35_0.03: peak slip 0.000000 mm, force/Fy 0.585910
+ramp_0.55_0.35_0.15: peak slip 0.000000 mm, force/Fy 0.570736
+ramp_0.75_0.015_0.03: peak slip 0.683642 mm, force/Fy 1.040696
+ramp_0.75_0.015_0.15: peak slip 0.339806 mm, force/Fy 1.021427
+ramp_0.75_0.1_0.03: peak slip 0.000000 mm, force/Fy 0.769855
+ramp_0.75_0.1_0.15: peak slip 0.000000 mm, force/Fy 0.808774
+ramp_0.75_0.35_0.03: peak slip 0.000000 mm, force/Fy 0.798968
+ramp_0.75_0.35_0.15: peak slip 0.000000 mm, force/Fy 0.778277
+ramp_0.9_0.015_0.03: peak slip 2.318510 mm, force/Fy 1.058354
+ramp_0.9_0.015_0.15: peak slip 1.605229 mm, force/Fy 1.041188
+ramp_0.9_0.1_0.03: peak slip 0.000000 mm, force/Fy 0.923826
+ramp_0.9_0.1_0.15: peak slip 0.000000 mm, force/Fy 0.970529
+ramp_0.9_0.35_0.03: peak slip 0.000000 mm, force/Fy 0.958761
+ramp_0.9_0.35_0.15: peak slip 0.000000 mm, force/Fy 0.933932
+pulse_0.035_0.03: peak slip 0.071572 mm, force/Fy 1.016960
+pulse_0.035_0.15: peak slip 0.000000 mm, force/Fy 0.951232
+pulse_0.1_0.03: peak slip 0.896719 mm, force/Fy 1.043872
+pulse_0.1_0.15: peak slip 0.566269 mm, force/Fy 1.029129
+pulse_0.35_0.03: peak slip 0.011820 mm, force/Fy 1.002346
+pulse_0.35_0.15: peak slip 0.000000 mm, force/Fy 0.943513
+stiffness_0.5: peak slip 4.305071 mm, force/Fy 1.081957
+stiffness_2: peak slip 1.177032 mm, force/Fy 1.040359
+positive_control: peak slip 73.664742 mm, force/Fy 1.147593
+Reference agreement: force 0.000288443792 N; slip 4.44129043e-08 m
+MATLAB 26.2.0.3468271 (R2026b) Update 2; 29 cases complete.
+0_random_0: peak slip 2.610003 mm, force/Fy 1.128029
+0_random_1: peak slip 2.549931 mm, force/Fy 1.109397
+0_random_2: peak slip 1.923243 mm, force/Fy 1.123704
+0_random_3: peak slip 2.250067 mm, force/Fy 1.100288
+0_random_4: peak slip 3.100663 mm, force/Fy 1.152622
+0_random_5: peak slip 2.123523 mm, force/Fy 1.133402
+0_physics_0: peak slip 3.771092 mm, force/Fy 1.180337
+0_physics_1: peak slip 3.418362 mm, force/Fy 1.175354
+0_physics_2: peak slip 3.063248 mm, force/Fy 1.172531
+0_physics_3: peak slip 2.743372 mm, force/Fy 1.167173
+0_physics_4: peak slip 2.448849 mm, force/Fy 1.158165
+0_physics_5: peak slip 3.063334 mm, force/Fy 1.172531
+0_adaptive_0: peak slip 2.811208 mm, force/Fy 1.149772
+0_adaptive_1: peak slip 3.063334 mm, force/Fy 1.172531
+0_adaptive_2: peak slip 3.063248 mm, force/Fy 1.172531
+0_adaptive_3: peak slip 3.771072 mm, force/Fy 1.180337
+0_adaptive_4: peak slip 2.448993 mm, force/Fy 1.158165
+0_adaptive_5: peak slip 3.418349 mm, force/Fy 1.175354
+0_gemini_0: peak slip 3.942657 mm, force/Fy 1.179534
+0_gemini_1: peak slip 3.606408 mm, force/Fy 1.178543
+0_gemini_2: peak slip 3.229564 mm, force/Fy 1.173604
+0_gemini_3: peak slip 3.960021 mm, force/Fy 1.166296
+0_gemini_4: peak slip 3.826970 mm, force/Fy 1.180754
+0_gemini_5: peak slip 3.729916 mm, force/Fy 1.135576
+1_random_0: peak slip 0.318789 mm, force/Fy 1.031131
+1_random_1: peak slip 0.145747 mm, force/Fy 1.021285
+1_random_2: peak slip 0.800913 mm, force/Fy 1.058954
+1_random_3: peak slip 0.785909 mm, force/Fy 1.058062
+1_random_4: peak slip 1.389587 mm, force/Fy 1.076224
+1_random_5: peak slip 1.513653 mm, force/Fy 1.084895
+1_physics_0: peak slip 1.644005 mm, force/Fy 1.093435
+1_physics_1: peak slip 1.479073 mm, force/Fy 1.088323
+1_physics_2: peak slip 1.280902 mm, force/Fy 1.084881
+1_physics_3: peak slip 1.097171 mm, force/Fy 1.078774
+1_physics_4: peak slip 0.919108 mm, force/Fy 1.070654
+1_physics_5: peak slip 1.280905 mm, force/Fy 1.084881
+1_adaptive_0: peak slip 1.079717 mm, force/Fy 1.066929
+1_adaptive_1: peak slip 1.280905 mm, force/Fy 1.084881
+1_adaptive_2: peak slip 1.280902 mm, force/Fy 1.084881
+1_adaptive_3: peak slip 1.644012 mm, force/Fy 1.093435
+1_adaptive_4: peak slip 0.919067 mm, force/Fy 1.070654
+1_adaptive_5: peak slip 1.479073 mm, force/Fy 1.088323
+1_gemini_0: peak slip 1.615806 mm, force/Fy 1.092739
+1_gemini_1: peak slip 1.440946 mm, force/Fy 1.087872
+1_gemini_2: peak slip 1.280902 mm, force/Fy 1.084881
+1_gemini_3: peak slip 1.714761 mm, force/Fy 1.095020
+1_gemini_4: peak slip 1.515985 mm, force/Fy 1.089516
+1_gemini_5: peak slip 1.704149 mm, force/Fy 1.087291
+Reference agreement: force 0.000207890864 N; slip 2.9075091e-07 m
+MATLAB 26.2.0.3468271 (R2026b) Update 2; 48 cases complete.

@@ -23,7 +23,7 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-VID_DIR = Path(r"C:\Users\asus\Videos\StackGuard")
+VID_DIR = Path.home() / "Videos" / "StackGuard"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 # Palette (matching hook_preview_frame.png)

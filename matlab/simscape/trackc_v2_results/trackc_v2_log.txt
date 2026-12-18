@@ -1,0 +1,61 @@
+=== StackGuard V1.0 Track C v2: 5-Seed Deduplicated 3D Simscape Benchmark ===
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+Seeds (5): [2026121802 2026121812 2026121822 2026121832 2026121842]
+  Layout bridge_0   | M4_nom=0.5152g | StackGuard_robust_cert=0.4122g
+  Layout bridge_1   | M4_nom=0.7335g | StackGuard_robust_cert=0.5968g
+  Layout edge_0_m20 | M4_nom=0.0622g | StackGuard_robust_cert=0.0566g
+  Layout diag_band  | M4_nom=0.2650g | StackGuard_robust_cert=0.1945g
+
+[Baseline] Physics_Rules deterministic 24-sim suite (paired across all 5 seeds)...
+
+================ SEED 1/5 (seed=2026121802) ================
+--- Seed 2026121802 Summary (207.5 s) ---
+  Random_LHS     | Fails= 2/24 | Fam=2/8 | Min a/M4= 0.901 | Dup=0 (0.0%) | Inv=0
+  Physics_Rules  | Fails=11/24 | Fam=3/8 | Min a/M4= 0.850 | Dup=0 (0.0%) | Inv=0
+  Adaptive_BO    | Fails= 1/24 | Fam=1/8 | Min a/M4= 0.980 | Dup=0 (0.0%) | Inv=0
+  GenAI_Hybrid   | Fails=13/24 | Fam=4/8 | Min a/M4= 0.824 | Dup=0 (0.0%) | Inv=0
+
+================ SEED 2/5 (seed=2026121812) ================
+--- Seed 2026121812 Summary (170.6 s) ---
+  Random_LHS     | Fails= 1/24 | Fam=1/8 | Min a/M4= 0.945 | Dup=0 (0.0%) | Inv=0
+  Physics_Rules  | Fails=11/24 | Fam=3/8 | Min a/M4= 0.850 | Dup=0 (0.0%) | Inv=0
+  Adaptive_BO    | Fails= 3/24 | Fam=3/8 | Min a/M4= 0.852 | Dup=0 (0.0%) | Inv=0
+  GenAI_Hybrid   | Fails= 6/24 | Fam=4/8 | Min a/M4= 0.824 | Dup=0 (0.0%) | Inv=0
+
+================ SEED 3/5 (seed=2026121822) ================
+--- Seed 2026121822 Summary (184.7 s) ---
+  Random_LHS     | Fails= 0/24 | Fam=0/8 | Min a/M4=   NaN | Dup=0 (0.0%) | Inv=0
+  Physics_Rules  | Fails=11/24 | Fam=3/8 | Min a/M4= 0.850 | Dup=0 (0.0%) | Inv=0
+  Adaptive_BO    | Fails= 5/24 | Fam=2/8 | Min a/M4= 0.816 | Dup=0 (0.0%) | Inv=0
+  GenAI_Hybrid   | Fails=13/24 | Fam=5/8 | Min a/M4= 0.820 | Dup=0 (0.0%) | Inv=0
+
+================ SEED 4/5 (seed=2026121832) ================
+--- Seed 2026121832 Summary (180.9 s) ---
+  Random_LHS     | Fails= 1/24 | Fam=1/8 | Min a/M4= 0.834 | Dup=0 (0.0%) | Inv=0
+  Physics_Rules  | Fails=11/24 | Fam=3/8 | Min a/M4= 0.850 | Dup=0 (0.0%) | Inv=0
+  Adaptive_BO    | Fails= 5/24 | Fam=3/8 | Min a/M4= 0.824 | Dup=0 (0.0%) | Inv=0
+  GenAI_Hybrid   | Fails=11/24 | Fam=4/8 | Min a/M4= 0.826 | Dup=0 (0.0%) | Inv=0
+
+================ SEED 5/5 (seed=2026121842) ================
+--- Seed 2026121842 Summary (201.4 s) ---
+  Random_LHS     | Fails= 2/24 | Fam=1/8 | Min a/M4= 0.795 | Dup=0 (0.0%) | Inv=0
+  Physics_Rules  | Fails=11/24 | Fam=3/8 | Min a/M4= 0.850 | Dup=0 (0.0%) | Inv=0
+  Adaptive_BO    | Fails= 3/24 | Fam=2/8 | Min a/M4= 0.894 | Dup=0 (0.0%) | Inv=0
+  GenAI_Hybrid   | Fails= 9/24 | Fam=5/8 | Min a/M4= 0.820 | Dup=0 (0.0%) | Inv=0
+
+================ TRACK C v2 5-SEED AGGREGATE SUMMARY ================
+Method         | Families (/8)    | Fails (/24)      | Min a/M4         | Max Dup%
+------------------------------------------------------------------------------
+Random_LHS     | 1.00 +- 0.71 [0,2] |  1.20 +- 0.84 [ 0, 2] | 0.869 +- 0.067 |   0.0%
+Physics_Rules  | 3.00 +- 0.00 [3,3] | 11.00 +- 0.00 [11,11] | 0.850 +- 0.000 |   0.0%
+Adaptive_BO    | 2.20 +- 0.84 [1,3] |  3.40 +- 1.67 [ 1, 5] | 0.873 +- 0.067 |   0.0%
+GenAI_Hybrid   | 4.40 +- 0.55 [4,5] | 10.40 +- 2.97 [ 6,13] | 0.823 +- 0.003 |   0.0%
+
+Unique 3D Simscape False-Safe Failures Caught by StackGuard Robust Cert: 86 / 86 (100.0%)
+
+--- Exact 2^5 Paired Sign-Flip Permutation Tests ---
+  GenAI_vs_Physics   | dFam=+1.40 (p1=0.0312, p2=0.0625, dz=+2.56) | dFail=-0.60 (p1=0.7500, p2=0.8750, dz=-0.20) | dDepth=+0.0273 (p1=0.0312)
+  GenAI_vs_Adaptive  | dFam=+2.20 (p1=0.0312, p2=0.0625, dz=+2.01) | dFail=+7.00 (p1=0.0312, p2=0.0625, dz=+2.11) | dDepth=+0.0504 (p1=0.1250)
+  GenAI_vs_LHS       | dFam=+3.40 (p1=0.0312, p2=0.0625, dz=+2.98) | dFail=+9.20 (p1=0.0312, p2=0.0625, dz=+2.88) | dDepth=+0.0724 (p1=0.0938)
+
+=== Track C v2 Finished (completed) in 1018.7 s ===

@@ -15,10 +15,11 @@
    - 竞赛级英文主仓说明：[SUBMISSION_README.md](../SUBMISSION_README.md)
    - 3 分钟展示视频逐镜脚本与录屏指引：[docs/VIDEO_SCRIPT_3MIN.md](../docs/VIDEO_SCRIPT_3MIN.md)
 
-## 2. 仍需用户最终拍板的 5 项事项（源自 Opus 审稿）
+## 2. 用户正式拍板的 5 项决定（2026-12-18 17:02 确认：全部采纳 Claude Opus 5.5 建议）
 
-1. 若 Track C 5 种子去重复跑后 `GenAI_Hybrid` 失效率仍不具统计显著性，是否正式将 GenAI 主张定格为“高覆盖独立失效家族发现 + 可解释假设生成”？
-2. `v10_cert_forecast`（36/96 完成、484/485 箱、p05 尾部 +7.4%/+13.3%）是否待 BED-BPP 测试完成后再正式替代 V0.9 基线？
-3. 确认保持 `E6 = 1.240 < 1.25` 为诚实记录的预注册偏差（不改门槛）。
-4. 核实 BED-BPP 公开数据集的许可协议后接入 1 组真实订单验证。
-5. 确认正式放弃 Unreal Engine Sim3D 联调，将全部视觉精力投入 Simscape Mechanics Explorer + Robotics System Toolbox UR10e 动画录屏。
+1. **Track C GenAI 口径边界**：若 5 种子去重（near-dup `< 10%`）复跑后 `GenAI_Hybrid` 原始失效率仍不具统计显著性（$p \ge 0.05$），正式将 GenAI 主张严格定格为“高覆盖独立失效家族发现 + 可解释结构化假设生成”，绝不夸大失效率统计优胜。
+2. **V1.0 基线晋升门槛**：`v10_cert_forecast`（36/96 完成、484/485 箱、p05 尾部 +7.4%/+13.3%）暂缓正式替代 V0.9（`b13b47a`），待 BED-BPP 真实仓库订单验证与 $\mu$/质量 $\pm 20\%$ 敏感性测试完成后再做晋升裁决。
+3. **E6 诚实保留**：严格保持 `E6 = 1.240 < 1.25` 为诚实记录的预注册偏差，不事后修改门槛。
+4. **BED-BPP 公开数据验证**：核实 BED-BPP 官方数据集的许可协议与格式后，接入 1 组冻结真实订单子集验证（并如实报告投影/筛选规则，不将其等同于真实工业产线吞吐）。
+5. **视觉路线聚焦**：正式放弃 Unreal Engine Sim3D 联合仿真，将视觉与录屏精力全部投入 Simscape Mechanics Explorer 倾覆对比视频 + Robotics System Toolbox UR10e 3D 可视化。
+6. **分工执行**：17:13 Codex 额度恢复后，优先通过 TriBody 派发 Track C 5 种子去重脚本升级与 BED-BPP + 敏感性验证实现，Hub 负责独立复核、MATLAB Online/桌面执行协调与最终收口。

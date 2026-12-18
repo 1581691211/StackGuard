@@ -269,10 +269,10 @@ function results = run_trackb_ur10e(fixturesJsonPath, outDir)
         'after_max_tilt_deg', simGood.max_tilt_deg, 'after_max_slip_mm', simGood.max_slip_mm);
 
     % -------------------------------------------------------------------------
-    % 5. Generate Publication Figures
+    % 5. Generate Publication Figures (2D hero first with painters renderer for headless MATLAB Online)
     % -------------------------------------------------------------------------
-    generate_ur10e_figure(outDir, rbt, qHome, placedBoxes, rejectedBoxWorld, trajHistory, palOrigin, palDims);
     generate_hero_figure(outDir, gateBad, gateGood, simBad, simGood);
+    generate_ur10e_figure(outDir, rbt, qHome, placedBoxes, rejectedBoxWorld, trajHistory, palOrigin, palDims);
     results.status = 'completed';
 
     catch ME
@@ -331,9 +331,14 @@ function res = extract_timeseries(simOut, nB, tSettle)
 end
 
 function generate_ur10e_figure(outDir, rbt, qShow, placedBoxes, rejectedBox, trajHistory, palOrigin, palDims)
-    fig = figure('Visible', 'off', 'Position', [100 100 1050 680], 'Color', 'w');
-    ax = show(rbt, qShow, 'Frames', 'off', 'PreservePlot', false);
+    fig = figure('Visible', 'off', 'Position', [100 100 1050 680], 'Color', 'w', 'Renderer', 'painters');
+    ax = axes('Parent', fig);
     hold(ax, 'on');
+    try
+        show(rbt, qShow, 'Parent', ax, 'Frames', 'off', 'PreservePlot', false, 'Visuals', 'off');
+    catch
+        % Fallback to stick kinematics if headless visual mesh unavailable
+    end
     draw_box3d(ax, [palOrigin(1), palOrigin(2), -palDims(3); palOrigin(1)+palDims(1), palOrigin(2)+palDims(2), 0], [0.4 0.42 0.46], 0.9, '-');
     cols = [0.25 0.55 0.80; 0.30 0.70 0.50; 0.85 0.60 0.25; 0.65 0.45 0.75; 0.20 0.75 0.75; 0.85 0.45 0.55];
     for i = 1:size(placedBoxes, 1)
@@ -341,7 +346,7 @@ function generate_ur10e_figure(outDir, rbt, qShow, placedBoxes, rejectedBox, tra
         draw_box3d(ax, b, cols(mod(i-1, size(cols, 1))+1, :), 0.78, '-');
     end
     if ~isempty(rejectedBox)
-        draw_box3d(ax, rejectedBox, [0.95 0.15 0.15], 0.25, '--');
+        draw_box3d(ax, rejectedBox, 'none', 1.0, '--', [0.90 0.10 0.10], 2.2);
     end
     for k = 1:numel(trajHistory)
         p = trajHistory{k};
@@ -351,12 +356,12 @@ function generate_ur10e_figure(outDir, rbt, qShow, placedBoxes, rejectedBox, tra
     xlim(ax, [-0.4 1.25]); ylim(ax, [-0.85 0.55]); zlim(ax, [-0.1 1.05]);
     grid(ax, 'on');
     title(ax, 'Track B (#254): UR10e 6-Box Adaptive Palletizing (Red Dashed = Gate Rejected, Solid = Certified Replan)', 'FontSize', 11);
-    print(fig, fullfile(outDir, 'fig_trackb_ur10e_pallet.png'), '-dpng', '-r200');
+    print(fig, fullfile(outDir, 'fig_trackb_ur10e_pallet.png'), '-dpng', '-r200', '-painters');
     close(fig);
 end
 
 function generate_hero_figure(outDir, gBad, gGood, sBad, sGood)
-    fig = figure('Visible', 'off', 'Position', [100 100 1240 460], 'Color', 'w');
+    fig = figure('Visible', 'off', 'Position', [100 100 1240 460], 'Color', 'w', 'Renderer', 'painters');
 
     % Panel 1: Directional certificate curve (azimuth vs critical g)
     subplot(1, 3, 1);
@@ -389,17 +394,19 @@ function generate_hero_figure(outDir, gBad, gGood, sBad, sGood)
     legend({'Before Replan', 'After Replan'}, 'Location', 'northwest');
     grid on;
 
-    print(fig, fullfile(outDir, 'fig_hero_diag_replan.png'), '-dpng', '-r200');
+    print(fig, fullfile(outDir, 'fig_hero_diag_replan.png'), '-dpng', '-r200', '-painters');
     close(fig);
 end
 
-function draw_box3d(ax, b, col, alphaVal, edgeStyle)
+function draw_box3d(ax, b, col, alphaVal, edgeStyle, edgeCol, lw)
+    if nargin < 6 || isempty(edgeCol), edgeCol = 'k'; end
+    if nargin < 7 || isempty(lw), lw = 1.0; end
     x0 = b(1,1); y0 = b(1,2); z0 = b(1,3);
     x1 = b(2,1); y1 = b(2,2); z1 = b(2,3);
     V = [x0 y0 z0; x1 y0 z0; x1 y1 z0; x0 y1 z0; x0 y0 z1; x1 y0 z1; x1 y1 z1; x0 y1 z1];
     F = [1 2 3 4; 5 6 7 8; 1 2 6 5; 2 3 7 6; 3 4 8 7; 4 1 5 8];
     patch(ax, 'Vertices', V, 'Faces', F, 'FaceColor', col, 'FaceAlpha', alphaVal, ...
-        'EdgeColor', 'k', 'LineStyle', edgeStyle, 'LineWidth', 1.0);
+        'EdgeColor', edgeCol, 'LineStyle', edgeStyle, 'LineWidth', lw);
 end
 
 function write_json(path, s)

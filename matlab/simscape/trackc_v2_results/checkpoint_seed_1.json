@@ -1,0 +1,59 @@
+{
+  "completed_seeds": 2.026121802E+9,
+  "seed_summaries": [
+    {
+      "seed": 2.026121802E+9,
+      "method": "Random_LHS",
+      "budget": 24,
+      "n_failures": 2,
+      "fail_rate": 0.083333333333333329,
+      "n_distinct_families": 2,
+      "min_fail_a_frac": 0.90110272240431732,
+      "n_sg_caught": 2,
+      "n_duplicates": 0,
+      "dup_rate": 0,
+      "n_invalid": 0
+    },
+    {
+      "seed": 2.026121802E+9,
+      "method": "Physics_Rules",
+      "budget": 24,
+      "n_failures": 11,
+      "fail_rate": 0.45833333333333331,
+      "n_distinct_families": 3,
+      "min_fail_a_frac": 0.85,
+      "n_sg_caught": 11,
+      "n_duplicates": 0,
+      "dup_rate": 0,
+      "n_invalid": 0
+    },
+    {
+      "seed": 2.026121802E+9,
+      "method": "Adaptive_BO",
+      "budget": 24,
+      "n_failures": 1,
+      "fail_rate": 0.041666666666666664,
+      "n_distinct_families": 1,
+      "min_fail_a_frac": 0.98,
+      "n_sg_caught": 1,
+      "n_duplicates": 0,
+      "dup_rate": 0,
+      "n_invalid": 0
+    },
+    {
+      "seed": 2.026121802E+9,
+      "method": "GenAI_Hybrid",
+      "budget": 24,
+      "n_failures": 13,
+      "fail_rate": 0.54166666666666663,
+      "n_distinct_families": 4,
+      "min_fail_a_frac": 0.82353905589197973,
+      "n_sg_caught": 13,
+      "n_duplicates": 0,
+      "dup_rate": 0,
+      "n_invalid": 0
+    }
+  ],
+  "unique_fail_total": 27,
+  "unique_caught_total": 27
+}

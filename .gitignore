@@ -1,1 +1,17 @@
 __pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# External large datasets (never redistribute raw BED-BPP JSON)
+*bed-bpp_v1.json
+
+# Local video capture intermediates and archives
+*.mp4
+*.avi
+*.mov
+*.zip
+video_capture_*/
+video_assets_out/

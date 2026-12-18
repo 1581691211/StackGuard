@@ -265,7 +265,7 @@ def make_seg2_math_slide(out_png: Path):
     d.text((cx - 18, cy - R - 38), "90°", font=fnt(FONT_B, 22), fill=MUTED)
     d.text((cx - R - 58, cy - 14), "180°", font=fnt(FONT_B, 22), fill=MUTED)
     d.text((cx - 24, cy + R + 12), "270°", font=fnt(FONT_B, 22), fill=MUTED)
-    d.text((cx + 125, cy + 160), "315° blind spot", font=fnt(FONT_B, 22), fill=AMBER)
+    d.text((cx + 150, cy + 178), "315° blind spot", font=fnt(FONT_B, 22), fill=AMBER)
 
     # Legend strip inside left card
     d.line((110, 882, 155, 882), fill=RED, width=4)
@@ -277,9 +277,9 @@ def make_seg2_math_slide(out_png: Path):
 
     # Right side metric cards
     cards = [
-        ("THEORETICAL WORST-CASE GAP", "+41.4%", "sec(45°) − 1 on convex acceleration sets", RED),
+        ("THEORETICAL WORST-CASE GAP", "+41.4%", "sec(45°) - 1 on convex acceleration sets", RED),
         ("DIAG_BAND ARCHIVED GAP", "+35.0% SOCP  |  +24.0% 3D Ramp", "4-axis 0.2625 g vs SOCP 0.1945 g vs 3D 0.2118 g", AMBER),
-        ("CERTIFIED OMNIDIRECTIONAL LOWER BOUND", "a_cert = M · cos(Δ / 2)", "Inner 16-ray LP ⊂ Circular SOCP ⊂ Outer 16-ray LP", GREEN),
+        ("CERTIFIED OMNIDIRECTIONAL LOWER BOUND", "a_cert = M · cos(Δ / 2)", "Inner 16-ray LP  <=  Circular SOCP  <=  Outer 16-ray LP", GREEN),
         ("NATIVE MATLAB linprog GATE", "66 ms (16 dirs)  |  ≈ 7.23×10⁻¹³ g", "MATLAB linprog vs Python identical polyhedral LP (bridge_1 82 ms)\n256 held-out direction/cone solves · 732 primal witnesses (≈8.88e-16)", ACCENT),
     ]
     cy0 = 178
@@ -518,14 +518,17 @@ def render_static_segment(slide_paths_and_weights, captions, wav_path: Path, out
     )
 
 
-def build_video_overlay_segment(bg_png: Path, video_inputs, filter_complex: str, captions, wav_path: Path, out_mp4: Path, work_dir: Path):
+def build_video_overlay_segment(bg_png: Path, video_inputs, filter_complex: str, captions, wav_path: Path, out_mp4: Path, work_dir: Path, loop_inputs: bool = False):
     """Composite live MATLAB video(s) onto a deep-navy card template, burn caption bar via Pillow PNG overlays."""
     dur = ffprobe_duration(wav_path)
     # First composite live video onto background card for full duration
     comp_mp4 = work_dir / f"{out_mp4.stem}_comp.mp4"
     cmd = [FFMPEG, "-y", "-loop", "1", "-i", str(bg_png)]
     for v_in in video_inputs:
-        cmd += ["-stream_loop", "-1", "-i", str(v_in)]
+        if loop_inputs:
+            cmd += ["-stream_loop", "-1", "-i", str(v_in)]
+        else:
+            cmd += ["-i", str(v_in)]
     cmd += [
         "-filter_complex", filter_complex,
         "-map", "[vout]", "-t", f"{dur:.3f}", "-r", str(FPS),
@@ -635,6 +638,7 @@ def make_hero_split_bg(out_png: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tts-only", action="store_true", help="Only generate neural English TTS and report durations.")
+    ap.add_argument("--reuse-tts", action="store_true", help="Reuse existing WAV voiceovers in build_work/audio.")
     ap.add_argument("--assets-zip", type=Path, default=None, help="Path to stackguard_video_assets.zip from MATLAB Online.")
     ap.add_argument("--out-mp4", type=Path, default=VID_DIR / "StackGuard_GSC2026_3min.mp4")
     args = ap.parse_args()
@@ -646,7 +650,10 @@ def main():
     for d in (work_dir, audio_dir, slides_dir, assets_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    durations = asyncio.run(gen_tts_all(audio_dir))
+    if args.reuse_tts and all((audio_dir / f"{s['id']}.wav").exists() for s in SEGMENTS):
+        durations = {s["id"]: ffprobe_duration(audio_dir / f"{s['id']}.wav") for s in SEGMENTS}
+    else:
+        durations = asyncio.run(gen_tts_all(audio_dir))
     total_s = sum(durations.values())
     print("=== NEURAL ENGLISH TTS DURATIONS ===")
     for k, v in durations.items():
@@ -677,20 +684,16 @@ def main():
 
     seg_mp4s = []
 
-    # Seg 1: Hook live split-screen using archived real recordings (trim 6px border artifacts cleanly!)
+    # Seg 1: Prefer clean pre-cropped hook_opening_preview.mp4 (split-screen 0 vs 315 + front tilt detail)
     m1 = work_dir / "seg1_hook.mp4"
-    v_0deg = VID_DIR / "OBS_diag_0deg.mp4"
-    v_315deg = VID_DIR / "sg_diag_315deg_front.avi" if (VID_DIR / "sg_diag_315deg_front.avi").exists() else VID_DIR / "OBS_diag_315deg.mp4"
-    if v_0deg.exists() and v_315deg.exists():
-        # Crop clean center Mechanics Explorer view from OBS_diag_0deg & full 315 front avi
-        fc1 = (
-            "[1:v]crop=iw-16:ih-16:8:8,scale=830:540:force_original_aspect_ratio=decrease,"
-            "pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white[vL];"
-            "[2:v]scale=830:540:force_original_aspect_ratio=decrease,"
-            "pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white[vR];"
-            "[0:v][vL]overlay=88:254[tmp1];[tmp1][vR]overlay=1002:254[vout]"
-        )
-        build_video_overlay_segment(s1_bg, [v_0deg, v_315deg], fc1, SEGMENTS[0]["captions"], audio_dir / "seg1_hook.wav", m1, work_dir)
+    hook_clean = VID_DIR / "hook_opening_preview.mp4"
+    if hook_clean.exists():
+        # Gently stretch hook_opening_preview (~17s) to fill seg1 audio (~22s) via clean last-frame hold + burn captions
+        dur1 = durations["seg1_hook"]
+        hook_dur = ffprobe_duration(hook_clean)
+        pad_tail = max(0.0, dur1 - hook_dur + 0.5)
+        fc1 = f"[1:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=#0b1626,tpad=stop_mode=clone:stop_duration={pad_tail:.3f}[vout]"
+        build_video_overlay_segment(s1_bg, [hook_clean], fc1, SEGMENTS[0]["captions"], audio_dir / "seg1_hook.wav", m1, work_dir)
     else:
         render_static_segment([(VID_DIR / "hook_preview_frame.png", 0.55), (VID_DIR / "hook_front_preview_frame.png", 0.45)],
                               SEGMENTS[0]["captions"], audio_dir / "seg1_hook.wav", m1, work_dir)
@@ -725,20 +728,20 @@ def main():
         subprocess.run([FFMPEG, "-y", "-i", str(audio_dir / "seg5_trackb.wav"), "-ss", f"{t_split:.3f}", str(w5b)], check=True, capture_output=True)
         m5a = work_dir / "seg5a_ur10e.mp4"; m5b = work_dir / "seg5b_hero.mp4"
         fc5a = (
-            "[1:v]scale=1232:700:force_original_aspect_ratio=decrease,"
-            "pad=1232:700:(ow-iw)/2:(oh-ih)/2:color=white[vU];"
+            "[1:v]setpts=1.50*PTS,scale=1232:700:force_original_aspect_ratio=decrease,"
+            "pad=1232:700:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=4[vU];"
             "[0:v][vU]overlay=88:204[vout]"
         )
         caps5a = [(0.0, 0.58, SEGMENTS[4]["captions"][0][2]), (0.58, 1.0, SEGMENTS[4]["captions"][1][2])]
-        build_video_overlay_segment(s5_ur_bg, [ur_avi], fc5a, caps5a, w5a, m5a, work_dir)
+        build_video_overlay_segment(s5_ur_bg, [ur_avi], fc5a, caps5a, w5a, m5a, work_dir, loop_inputs=False)
 
         fc5b = (
-            "[1:v]scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white[vB];"
-            "[2:v]scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white[vA];"
+            "[1:v]setpts=1.55*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=10[vB];"
+            "[2:v]setpts=1.55*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=10[vA];"
             "[0:v][vB]overlay=88:254[t1];[t1][vA]overlay=1002:254[vout]"
         )
         caps5b = [(0.0, 0.52, SEGMENTS[4]["captions"][2][2]), (0.52, 1.0, SEGMENTS[4]["captions"][3][2])]
-        build_video_overlay_segment(s5_hero_bg, [hb_avi, ha_avi], fc5b, caps5b, w5b, m5b, work_dir)
+        build_video_overlay_segment(s5_hero_bg, [hb_avi, ha_avi], fc5b, caps5b, w5b, m5b, work_dir, loop_inputs=False)
         seg_mp4s.extend([m5a, m5b])
     else:
         render_static_segment([(s5_curves, 1.0)], SEGMENTS[4]["captions"], audio_dir / "seg5_trackb.wav", m5, work_dir)

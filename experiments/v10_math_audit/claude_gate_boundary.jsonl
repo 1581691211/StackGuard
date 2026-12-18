@@ -1,0 +1,8 @@
+{"case": "rest_infeasible_corner", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.3, 0, 0.5], [1.3, 1, 1]], [[0.9, 0, 1], [1.3, 1, 1.4]]], "intervals": [[1, 2], [1, 2], [1, 4]], "angle": 0, "mode": "full", "all_low_capacity": 0.75, "status": "rejected"}
+{"case": "rest_infeasible_corner", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.3, 0, 0.5], [1.3, 1, 1]], [[0.9, 0, 1], [1.3, 1, 1.4]]], "intervals": [[1, 2], [1, 2], [1, 4]], "angle": 0, "mode": "ground", "all_low_capacity": 0.75, "status": "rejected"}
+{"case": "rest_infeasible_corner", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.3, 0, 0.5], [1.3, 1, 1]], [[0.9, 0, 1], [1.3, 1, 1.4]]], "intervals": [[1, 2], [1, 2], [1, 4]], "angle": 0, "mode": "split_ground", "all_low_capacity": 0.75, "status": "rejected"}
+{"case": "rest_infeasible_corner", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.3, 0, 0.5], [1.3, 1, 1]], [[0.9, 0, 1], [1.3, 1, 1.4]]], "intervals": [[1, 2], [1, 2], [1, 4]], "angle": 0, "mode": "unit", "all_low_capacity": 0.75, "status": "rejected"}
+{"case": "zero_margin", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.5, 0, 0.5], [1.5, 1, 1]]], "intervals": [[1, 2], [1, 2]], "angle": 180, "mode": "full", "value": -0.0}
+{"case": "zero_margin", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.5, 0, 0.5], [1.5, 1, 1]]], "intervals": [[1, 2], [1, 2]], "angle": 180, "mode": "ground", "value": -0.0}
+{"case": "zero_margin", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.5, 0, 0.5], [1.5, 1, 1]]], "intervals": [[1, 2], [1, 2]], "angle": 180, "mode": "split_ground", "value": -0.0}
+{"case": "zero_margin", "boxes": [[[0, 0, 0], [1, 1, 0.5]], [[0.5, 0, 0.5], [1.5, 1, 1]]], "intervals": [[1, 2], [1, 2]], "angle": 180, "mode": "unit", "value": -0.0}

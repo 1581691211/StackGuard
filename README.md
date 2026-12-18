@@ -2,9 +2,9 @@
 
 [![MathWorks Global Student Challenge 2026](https://img.shields.io/badge/MathWorks_GSC_2026-Project_%23254-0076A8?style=for-the-badge)](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub)
 [![Watch Demo Video](https://img.shields.io/badge/YouTube-Watch_3%3A31_Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/8uGq6s2md90)
+[![CI](https://github.com/1581691211/StackGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/1581691211/StackGuard/actions/workflows/ci.yml)
 [![MATLAB R2026b](https://img.shields.io/badge/MATLAB_%2F_Simscape-R2026b_Update_2-E16737?style=for-the-badge)](matlab/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)](LICENSE)
-[![Regression Suite](https://img.shields.io/badge/Regression_%26_Hygiene-3%2F3_PASS-2EA44F?style=for-the-badge)](tests/test_stackguard_regression.py)
 
 **MathWorks Global Student Challenge 2026 — Project #254 (*Adaptive Palletizing with Simulation Optimization*)**
 
@@ -20,6 +20,8 @@
   <strong><a href="https://youtu.be/8uGq6s2md90">▶ Watch Full 3:31 Competition Video on YouTube (1080p)</a></strong><br>
   <em>Archived 3D Simscape Multibody R2026b replay (0.23 g ramp-hold): 4-axis heuristics approve both directions (0.2625 g), yet 315° tilts 10.21° and slips 111.7 mm while 0° survives (0.04°). See the <a href="docs/VIDEO_SCRIPT_3MIN.md">Video Storyboard</a> · <a href="coordination/codex_submission_audit.md">Independent Judge Audit &amp; Top-8 Q&amp;A</a> · <a href="docs/RESEARCH_LOG.md">Historical Dev Log (V0.4–V0.9)</a>.</em>
 </p>
+
+**Quick Navigation**: [1. Overview](#1-overview--closed-loop-architecture) · [2. Project #254 Mapping & Repo Map](#2-project-254-requirement-mapping--repository-structure) · [3. Verified Results](#3-key-verified-results-matlab-online-r2026b-update-2--python-benchmarks) · [4. GenAI Transparency](#4-generative-ai-transparency--verification-statement) · [5. 3-Second Quickstart & Reproduction](#5-quick-reproduction--automated-verification) · [6. Limitations](#6-scope-pre-registered-misses--honest-limitations)
 
 ---
 
@@ -48,10 +50,24 @@ flowchart LR
 
 ---
 
-## 2. Repository Structure (Judge Navigation Map)
+## 2. Project #254 Requirement Mapping & Repository Structure
+
+### Official Project #254 Alignment
+
+| Official Project #254 Component | StackGuard Implementation & Verified Evidence | Primary Path |
+|---|---|---|
+| **3D Multi-Body Palletizing Simulation** | Compliant 4-corner `Spherical Solid` + `Spatial Contact Force` models in Simscape Multibody R2026b | [`matlab/simscape/build_simscape_stack.m`](matlab/simscape/build_simscape_stack.m) |
+| **Variable-Size Box Stream & Layout Optimization** | Strictly online stability-certified palletizer (`144` synthetic + `64` BED-BPP real-order prefixes) + native MATLAB `linprog` gate | [`matlab/trackb/stackguard_gate_lp.m`](matlab/trackb/stackguard_gate_lp.m) |
+| **Robot Trajectory & Collision Checking** | `universalUR10e` 6-box IK (`< 0.001 mm`), `trapveltraj`, sampled `checkCollision` (`0` flags), live Box 5 rejection & replan | [`matlab/trackb/run_trackb_ur10e.m`](matlab/trackb/run_trackb_ur10e.m) |
+| **Simulink Integration & Dynamic Stress Verification** | Programmatic `.slx` models with `TimeVarying` apparent gravity & ramp/half-sine/5-pulse ratchet excitations | [`matlab/simscape/run_simscape_stage2.m`](matlab/simscape/run_simscape_stage2.m) |
+| **Generative AI Innovation (20-pt Rubric)** | Offline-frozen 24-hypothesis semantic pool + shared tabu dedup (`0.0%` near-dup, 5 seeds, 384 unique 3D runs) | [`matlab/simscape/run_trackc_stress3d_v2.m`](matlab/simscape/run_trackc_stress3d_v2.m) |
+| **Sim3D / URSim / Physical RTDE Deployment** | **Explicitly scoped as future work** (prioritized physical contact fidelity & multi-seed calibration over Unreal visuals) | See [§6 Limitations](#6-scope-pre-registered-misses--honest-limitations) |
+
+### Repository Structure (Judge Navigation Map)
 
 | Path | Role & Contents |
 |---|---|
+| **[`Run_StackGuard_Demo.m`](Run_StackGuard_Demo.m)** | **3-second MATLAB judge quickstart**: runs native `linprog` gate on `diag_band`, verifies LP parity, replays Box 5 rejection (`0.1540 → 0.5543 g`), and plots the polar blind spot. |
 | **[`matlab/simscape/`](matlab/simscape/)** | Core 3D Simscape Multibody R2026b builders (`sm_util.m`, `build_simscape_stack.m`), Stage 1/2 calibration scripts & archived `.slx`/JSON/PNG results, and Track C v1/v2 (`run_trackc_stress3d_v2.m`, `trackc_v2_results/`). |
 | **[`matlab/trackb/`](matlab/trackb/)** | Native MATLAB `linprog` stability gate (`stackguard_gate_lp.m`), Project #254 UR10e 6-box adaptive palletizing demo (`run_trackb_ur10e.m`), and archived `.slx`/JSON outputs. |
 | **[`matlab/video/`](matlab/video/)** | Native MATLAB Online video asset exporter (`record_all_video_assets.m`) for 1080p Mechanics Explorer & UR10e playback. |
@@ -96,6 +112,10 @@ Before multi-box calibration, we ran single-box and static settling self-checks 
   - **Before Replan**: 4-axis score = `0.2625 g` (false pass), StackGuard 16-dir certificate = `0.1907 g` (rejects) → 3D Simscape **`max_tilt = 6.64°`, `max_slip = 72.4 mm`** (exceeds `5°` failure criterion; separate Stage 1 smoke test at `k=1e6` recorded `10.21° / 111.7 mm`).
   - **After Replan** (heavy box on base, light boxes on top): Certificate rises `2.06×` (`+105.7%`) to **`0.3923 g`** → identical `315° @ 0.23 g` `ramp_hold` test yields negligible motion (**`max_tilt = 0.002°`, `max_slip = 0.028 mm`**, [sg_hero_diag_replanned.slx](matlab/trackb/trackb_results/sg_hero_diag_replanned.slx)).
 
+![Track B UR10e Gate Rejection & Hero 3D Simscape Replan](matlab/trackb/trackb_results/fig_trackb_hero_and_ur10e.png)
+
+*Figure 3: Project #254 Track B verified visual evidence — (a) live UR10e 6-box kinematic replay showing Box 5 Candidate 1 rejected in red dashed outline (`0.1540 g < 0.25 g`) prior to replanning (`0.5543 g`); (b) archived 3D Simscape Multibody tilt and displacement traces on `diag_band` (`315° @ 0.23 g` ramp-hold) before (`6.64° / 72.4 mm`) vs after StackGuard replanning (`0.002° / 0.028 mm`).*
+
 ---
 
 ### 3.3 Track C (v2): 5-Seed Deduplicated Equal-Budget 3D Simscape Failure Discovery (`384` Unique Sims, `1,018.7 s`)
@@ -117,7 +137,7 @@ Every candidate across all 4 methods lies strictly inside the nominal `all_low` 
 
 ![Track C v2 5-Seed Deduplicated 3D Failure Discovery](matlab/simscape/trackc_v2_results/fig_trackc_v2_5seeds.png)
 
-*Figure 3: Track C v2 (`5` independent seeds, `B = 24` 3D Simscape runs/method/seed, `0.0%` near-duplicate rate): distinct `(layout, mode)` families discovered (left), total 3D failures per seed (center), and deepest breach below nominal `M4` with tabu deduplication annotations (right).*
+*Figure 4: Track C v2 (`5` independent seeds, `B = 24` 3D Simscape runs/method/seed, `0.0%` near-duplicate rate): distinct `(layout, mode)` families discovered (left), total 3D failures per seed (center), and deepest breach below nominal `M4` with tabu deduplication annotations (right).*
 
 ---
 
@@ -140,7 +160,7 @@ Every candidate across all 4 methods lies strictly inside the nominal `all_low` 
 
 ![BED-BPP Sensitivity Sweep](experiments/v10_bedbpp/fig_bedbpp_sensitivity.svg)
 
-*Figure 4: BED-BPP 64 real-order prefix stability across 6 out-of-model `±20%` friction and mass perturbation regimes.*
+*Figure 5: BED-BPP 64 real-order prefix stability across 6 out-of-model `±20%` friction and mass perturbation regimes.*
 
 ---
 
@@ -170,6 +190,10 @@ python experiments/v10_bedbpp/eval_bedbpp_sensitivity.py --bedbpp-json /path/to/
 
 ### MATLAB Online / Desktop R2026b (`Simscape Multibody`, `Robotics System Toolbox`, `Optimization Toolbox`)
 ```matlab
+% 3-second Judge Quickstart (native linprog gate, parity check, Box 5 decision & polar plot):
+Run_StackGuard_Demo
+
+% Full archival suites:
 addpath('matlab', 'matlab/simscape', 'matlab/trackb', 'matlab/video');
 res1 = run_simscape_stage1('experiments/v10_simscape/simscape_fixtures.json', 'stage1_results');
 res2 = run_simscape_stage2('experiments/v10_simscape/simscape_fixtures.json', 'stage2_results');

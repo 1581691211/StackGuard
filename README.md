@@ -208,3 +208,27 @@ outC = run_trackc_stress3d_v2('experiments/v10_simscape/simscape_fixtures.json',
 1. **Pre-registered `E6` miss & `E2` protocol deviation**: `M4 / A_ramp(315°) = 1.240` missed our pre-registered `1.25` threshold by `0.0105` (`E6_pass = false`; the `3.2 mm` contact spheres are a plausible contributor to the `3.8%–9.1%` angular ramp offset, while measured 3D anisotropy `A_ramp(0°)/A_ramp(315°) = 1.350` matches exact SOCP `1.350`). For `E2`, both the executed directional `[0.90, 1.15]·SOCP` score (`16/16`) and the literal earlier protocol `[disk_lower, 1.10·disk_upper]` score (`13/16 = 81.25%`) are disclosed.
 2. **Track C v2 statistical scope & conservative false-rejection cost**: Across 5 seeds (`384` unique 3D runs, `0.0%` near-duplicates), `GenAI_Hybrid` outperforms `Physics_Rules` on distinct failure families (`4.40 ± 0.55` vs `3.00`, `5/5` seeds, $p_1 = 0.0312$) and deepest breach (`0.823` vs `0.850`, `5/5` seeds, $p_1 = 0.0312$), but ties `Physics_Rules` on raw failure count (`10.40` vs `11.00`, $p_2 = 0.875$; `Physics_Rules` omits `ratchet_5`, and `GenAI_Hybrid` draws from one frozen 24-hypothesis pool). StackGuard's `86/86` (`100%`) failure recall carries `193/298` (`64.8%`) non-failure rejections under the worst-corner conservative gate.
 3. **Simulation-to-reality & Project #254 integration gap**: All benchmarks model rigid axis-aligned cartons without cardboard crush, stretch wrap, continuous collision sweep, gripper dynamics, or URSim/RTDE physical hardware validation. BED-BPP validation covers 64 eight-item `200 mm`-quantized prefixes rather than full-length 43-item warehouse pallets. V0.9 (`b13b47a`) remains the documented historical baseline alongside V1.0 candidate `v10_cert_forecast`.
+
+### Claims & Limitations At-a-Glance
+
+| Topic | Verified Claim | Explicit Limitation / Counter-Evidence |
+|---|---|---|
+| **Omnidirectional Gate** | `≈ 7.23e-13 g` MATLAB vs Python polyhedral LP parity (`66 ms` / 16 dirs); circular SOCP bracketed within `2e-6 g` | Assumes rigid axis-aligned boxes, fixed contact geometry, and quasi-static Coulomb friction without crush or force caps |
+| **3D Simscape Calibration** | `E1 PASS` (`min ratio = 1.0001`), `E3 ρ = 1.000`, `MaxStep/2 ≤ 1.03%`, 3D `diag_band` anisotropy `1.350` matches SOCP | Pre-registered **`E6` missed** (`1.240 < 1.25`, retained); **`E2` protocol deviation** (`16/16` executed `[0.90,1.15]` vs `13/16 = 81.25%` literal earlier bracket) |
+| **GenAI Track C v2 (`5` seeds)** | `0.0%` near-dup (`384` unique sims); beat all baselines `5/5` seeds on distinct families (`4.40` vs `3.00`, $p_1=0.0312, d_z=+2.56$) & depth (`0.823` vs `0.850`) | Two-sided exact permutation $p_2 = 0.0625$ ($n=5$ floor); raw failure count **tied** `Physics_Rules` (`10.40` vs `11.00`, $p_2=0.875$); no separate "dedup + random proposal" ablation yet |
+| **Conservative Screening** | `86/86` (`100.0%`) discovered 3D failures rejected (`FN = 0`) at theoretical `γ = 1.00` robust threshold | `193/298` (`64.8%`) non-failing stress runs also rejected at `γ = 1.00` (see tunable operating-point curve below) |
+| **External BED-BPP (`64 × 8`)** | `v10_cert_forecast` kept `26/64` completions (`420/512` items), lifted prefix `p05 +5.26%` & combined-stress `p05 +7.31%` (`0/64` rest instabilities) | `13/64` stacks `< 0.25 g` under combined stress; paired mean CI includes `0`; `0/64` material `M4` overestimates on wide `200 mm`-projected grocery boxes (regime boundary) |
+| **Project #254 Robot Loop** | UR10e 6-box kinematic loop rejects Box 5 Cand 1 (`0.1540 g`) → Cand 2 (`0.5543 g`); Hero `315° @ 0.23 g` ramp tilt `6.64° → 0.002°` | Sampled collision checks (every 3rd waypoint, `IgnoreSelfCollision='on'`); separate Simscape replay; no physical robot / URSim RTDE deployment yet |
+
+### Gate Conservatism Operating-Point Trade-Off (Archived 384 Unique 3D Sims)
+
+Re-thresholding the archived `384` unique Track C v2 runs against `a_peak_g > γ · cert_robust` shows that the un-tuned theoretical lower bound **`γ = 1.00`** sits right on the zero-false-negative knee—relaxing the gate by even `+5%` immediately lets `9` real 3D failures slip through:
+
+| Threshold Multiplier `γ` | Failure Recall (`TP / 86`) | Missed 3D Collapses (`FN`) | Non-Failure Rejection (`FP / 298`) | Total Rejected (`/ 384`) |
+|---:|---:|---:|---:|---:|
+| `0.95` | `86 / 86` (`100.0%`) | `0` | `229 / 298` (`76.8%`) | `315 / 384` |
+| **`1.00` (Theoretical Bound)** | **`86 / 86` (`100.0%`)** | **`0`** | **`193 / 298` (`64.8%`)** | **`279 / 384`** |
+| `1.05` | `77 / 86` (`89.5%`) | `9` | `137 / 298` (`46.0%`) | `214 / 384` |
+| `1.10` | `59 / 86` (`68.6%`) | `27` | `85 / 298` (`28.5%`) | `144 / 384` |
+| `1.15` | `42 / 86` (`48.8%`) | `44` | `60 / 298` (`20.1%`) | `102 / 384` |
+| `1.20` | `21 / 86` (`24.4%`) | `65` | `29 / 298` (`9.7%`) | `50 / 384` |

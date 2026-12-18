@@ -5,7 +5,9 @@
 - 仓库 https://github.com/1581691211/StackGuard （私人仓库）
 - 有效基线 V0.9，GitHub 提交 b13b47a4000acece126e929d5fc2acc156cee031
 - 原 V1.0 提交 2b3040d4fb3afab6b1dd43c387a63dcf013cc7a8 已作废。correlated.py、correlated.jsonl、report10.py 保留审计历史，不得当作正式 V1.0 验收结果。
-- 当前任务为重新设计 V1.0，并通过用户本机桌面端 Antigravity（Gemini）、Muse 与 DeepSeek 协作。尚未重新开展 V1.0 实验。
+- V1.0 已启动重设计的开发性验证。接管阶段提交 `95631e681b97c8ae240d47bfada780ac1b12aff5` 已同步 GitHub，并保持 V0.9 为有效算法基线。已重跑 96 订单、核查官方规则和近邻原文，完成全向准静态加速度域区间与 36 次生成式箱序压力测试。见 `coordination/lead_review_v10.md` 和 `experiments/v10_reopen/README.md`。
+- 本机 TriBody 已验证运行，Gemini 通过本地 `agy` 完成独立查新及压力场景生成，Muse 通过独立桌面会话完成创新评审，DeepSeek Harness 通过独立桌面会话开始数学审计并读取了核心源码，报告尚待落盘。三方任务和报告保存在 `coordination/`，TriBody 任务卡可查看执行状态。
+- 下一阶段优先复核 DeepSeek 数学报告、核验真实订单数据和 MATLAB/Simulink 可用环境，再设计有动态失效标签的闭环压力测试。当前 36 次开环生成压力测试未超越确定性排序的最坏装载数，所有拒绝均由几何约束引起，暂缓扩大。
 - 之前的候选方向已收敛为 StackGuard，暂时不重新海选赛题。围绕在线码垛、运输稳定性与生成式 AI 的自然结合推进。
 
 ## 研究主线与证据

@@ -1,6 +1,8 @@
 # Current research status
 
-V0.9 is the active baseline. The previous V1.0 correlated pilot is superseded at the user's request and must be redesigned. Its files and results remain only for historical audit. See [HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md) for local desktop collaboration.
+> **Competition Showcase & Full Verified Results**: See [SUBMISSION_README.md](SUBMISSION_README.md) (English overview with verified MATLAB R2026b figures, reproduction commands, and honest limitations) and [docs/VIDEO_SCRIPT_3MIN.md](docs/VIDEO_SCRIPT_3MIN.md) (3-minute competition video storyboard).
+
+V0.9 is the historical baseline (`b13b47a`); `v10_cert_forecast` is the verified V1.0 online candidate (`experiments/v10_online/README.md`, pending real-order BED-BPP validation per [Claude Opus 5.5 global audit](coordination/claude_global_audit.md)). The previous V1.0 correlated pilot is superseded at the user's request and remains only for historical audit. See [HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md) for local desktop collaboration.
 
 ## V1.0 restart development probes
 

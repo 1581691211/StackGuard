@@ -1,0 +1,213 @@
+{
+  "elapsed_s": 44.13261649999913,
+  "v09_frozen_96": {
+    "policies": {
+      "v09_reserve": {
+        "completed_orders": 33,
+        "total_loaded": 472,
+        "mean_prefix_cert16": 0.3439285789096547,
+        "p05_prefix_cert16": 0.18138792101024634,
+        "min_prefix_cert16": 0.0970007420179019,
+        "mean_final_cert16": 0.3439285789096547,
+        "min_final_cert16": 0.0970007420179019,
+        "max_m4_overest": 0.06101942058613535,
+        "n_m4_overest_gt1e3": 3,
+        "mean_time_s": 0.4711780000003121
+      },
+      "v09_forecast": {
+        "completed_orders": 36,
+        "total_loaded": 485,
+        "mean_prefix_cert16": 0.3371093331632336,
+        "p05_prefix_cert16": 0.17060499043027932,
+        "min_prefix_cert16": 0.0970007420179019,
+        "mean_final_cert16": 0.3342798670337701,
+        "min_final_cert16": 0.0970007420179019,
+        "max_m4_overest": 0.02859547920896799,
+        "n_m4_overest_gt1e3": 2,
+        "mean_time_s": 0.05688248020832513
+      },
+      "v10_cert_reserve": {
+        "completed_orders": 33,
+        "total_loaded": 472,
+        "mean_prefix_cert16": 0.3443817094116293,
+        "p05_prefix_cert16": 0.18332965600129825,
+        "min_prefix_cert16": 0.0970007420179019,
+        "mean_final_cert16": 0.3443817094116293,
+        "min_final_cert16": 0.0970007420179019,
+        "max_m4_overest": 0.02859547920896799,
+        "n_m4_overest_gt1e3": 2,
+        "mean_time_s": 0.8595710604167076
+      },
+      "v10_cert_forecast": {
+        "completed_orders": 36,
+        "total_loaded": 484,
+        "mean_prefix_cert16": 0.34342165533571006,
+        "p05_prefix_cert16": 0.18332965600129825,
+        "min_prefix_cert16": 0.0970007420179019,
+        "mean_final_cert16": 0.3412146161458822,
+        "min_final_cert16": 0.0970007420179019,
+        "max_m4_overest": 0.02859547920896799,
+        "n_m4_overest_gt1e3": 2,
+        "mean_time_s": 0.09638270625009682
+      }
+    },
+    "paired": {
+      "v10_cert_reserve_minus_v09_reserve": {
+        "delta_loaded": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_prefix_cert16": [
+          0.0004531305019745997,
+          0.0,
+          0.001359391505923799
+        ],
+        "delta_final_cert16": [
+          0.0004531305019745997,
+          0.0,
+          0.001359391505923799
+        ]
+      },
+      "v10_cert_forecast_minus_v09_forecast": {
+        "delta_loaded": [
+          -0.010416666666666666,
+          -0.03125,
+          0.0
+        ],
+        "delta_prefix_cert16": [
+          0.006312322172476422,
+          0.00155879420268279,
+          0.012803239056021347
+        ],
+        "delta_final_cert16": [
+          0.006934749112112142,
+          0.0017975491734923792,
+          0.01361065754052509
+        ]
+      },
+      "v10_cert_forecast_minus_v09_reserve": {
+        "delta_loaded": [
+          0.125,
+          -0.010416666666666666,
+          0.2708333333333333
+        ],
+        "delta_prefix_cert16": [
+          -0.0005069235739447265,
+          -0.002979031711670247,
+          0.0014582609898357837
+        ],
+        "delta_final_cert16": [
+          -0.00271396276377257,
+          -0.006602304620873046,
+          0.00047593381814229225
+        ]
+      }
+    }
+  },
+  "ood_heavy_48": {
+    "policies": {
+      "v09_reserve": {
+        "completed_orders": 11,
+        "total_loaded": 219,
+        "mean_prefix_cert16": 0.3611290886347594,
+        "p05_prefix_cert16": 0.18488615341081654,
+        "min_prefix_cert16": 0.14778956280048663,
+        "mean_final_cert16": 0.36101818140184877,
+        "min_final_cert16": 0.14778956280048663,
+        "max_m4_overest": 0.001994475216390512,
+        "n_m4_overest_gt1e3": 1,
+        "mean_time_s": 0.4809678979166468
+      },
+      "v09_forecast": {
+        "completed_orders": 12,
+        "total_loaded": 224,
+        "mean_prefix_cert16": 0.35513970725588395,
+        "p05_prefix_cert16": 0.16324556397290046,
+        "min_prefix_cert16": 0.14638586274675094,
+        "mean_final_cert16": 0.3535718158707855,
+        "min_final_cert16": 0.14638586274675094,
+        "max_m4_overest": 0.001994475216390512,
+        "n_m4_overest_gt1e3": 1,
+        "mean_time_s": 0.08244827916655595
+      },
+      "v10_cert_reserve": {
+        "completed_orders": 11,
+        "total_loaded": 219,
+        "mean_prefix_cert16": 0.3611290886347594,
+        "p05_prefix_cert16": 0.18488615341081654,
+        "min_prefix_cert16": 0.14778956280048663,
+        "mean_final_cert16": 0.36101818140184877,
+        "min_final_cert16": 0.14778956280048663,
+        "max_m4_overest": 0.001994475216390512,
+        "n_m4_overest_gt1e3": 1,
+        "mean_time_s": 0.874737275000219
+      },
+      "v10_cert_forecast": {
+        "completed_orders": 11,
+        "total_loaded": 222,
+        "mean_prefix_cert16": 0.36074746135685437,
+        "p05_prefix_cert16": 0.18488615341081654,
+        "min_prefix_cert16": 0.14778956280048663,
+        "mean_final_cert16": 0.36014648998405824,
+        "min_final_cert16": 0.14778956280048663,
+        "max_m4_overest": 0.001994475216390512,
+        "n_m4_overest_gt1e3": 1,
+        "mean_time_s": 0.16382141874972453
+      }
+    },
+    "paired": {
+      "v10_cert_reserve_minus_v09_reserve": {
+        "delta_loaded": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_prefix_cert16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_final_cert16": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "v10_cert_forecast_minus_v09_forecast": {
+        "delta_loaded": [
+          -0.041666666666666664,
+          -0.125,
+          0.0
+        ],
+        "delta_prefix_cert16": [
+          0.005607754100970391,
+          0.0,
+          0.013101951726229053
+        ],
+        "delta_final_cert16": [
+          0.006574674113272692,
+          0.0,
+          0.014754800322443543
+        ]
+      },
+      "v10_cert_forecast_minus_v09_reserve": {
+        "delta_loaded": [
+          0.0625,
+          -0.0625,
+          0.25
+        ],
+        "delta_prefix_cert16": [
+          -0.000381627277905066,
+          -0.002258719648850683,
+          0.001329254796479441
+        ],
+        "delta_final_cert16": [
+          -0.0008716914177905171,
+          -0.003086016939866619,
+          0.0011942639920352234
+        ]
+      }
+    }
+  }
+}

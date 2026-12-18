@@ -2,6 +2,12 @@
 
 V0.9 is the active baseline. The previous V1.0 correlated pilot is superseded at the user's request and must be redesigned. Its files and results remain only for historical audit. See [HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md) for local desktop collaboration.
 
+## V1.0 restart development probes
+
+The V0.9 benchmark was independently replayed on Windows with identical loaded counts for all 96 orders. Two preliminary probes investigate a centered horizontal acceleration disk and generative stress scenarios. `directional10.py` bounds the disk using the convex hull of feasible acceleration samples and outer-cone radial maxima. `probe10.py` checked eight fixed geometries. `stress10.py` compares Gemini-generated permutations with random permutations and deterministic sorting, using an equal evaluation budget on three developmental synthetic multisets. Gemini found 11 geometry rejections in 12 trials, compared with 10 and 7 for random and sorting, but did not improve the worst loaded count over sorting. No mechanical rejection was found. Details, replay commands and limitations are in [experiments/v10_reopen](experiments/v10_reopen/README.md).
+
+Generative AI contributed independent desk research (Gemini), innovation assessment (Muse), mathematical review (DeepSeek, in progress at restart), and a recorded set of proposed stress scenarios with physical hypotheses (Gemini). Codex verified source papers, re-ran the baseline and implemented and evaluated the mathematical and stress probes. Further work will examine physics-informed failure discovery, and independent MATLAB/Simulink and dynamic validation. No online policy change is accepted yet.
+
 # StackGuard v0.7.1 | Preserving room for future boxes
 
 This is a second policy, not a replacement. Run python3 stress.py for frozen V0.7 and python3 reserve.py for validation. Both print JSON lines (7 processes). Run stress_summary.py and compare071.py to summarize the archived logs. Contract and manifest pairs: stress.json / stress07, reserve.json / test071. Local audit revisions differ from GitHub snapshots.

@@ -1,0 +1,3222 @@
+{
+  "matlab_version": "26.2.0.3468271 (R2026b) Update 2",
+  "blocks": {
+    "brick": {
+      "ok": true,
+      "path": "sm_lib/Body Elements/Brick Solid",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "BrickDimensions": {
+          "type": "string",
+          "prompt": ""
+        },
+        "BrickDimensions_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "BrickDimensionsUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ExportEntireGeometry": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "InertiaType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "CalculateFromGeometry",
+            "Custom",
+            "PointMass"
+          ]
+        },
+        "BasedOnType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Density",
+            "Mass"
+          ]
+        },
+        "Density": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Density_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "DensityUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Mass": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Mass_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "MassUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CenterOfMass": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CenterOfMass_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "CenterOfMassUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MomentsOfInertia": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MomentsOfInertia_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "MomentsOfInertiaUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ProductsOfInertia": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ProductsOfInertia_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "ProductsOfInertiaUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "FromGeometry",
+            "Marker",
+            "None"
+          ]
+        },
+        "MarkerShape": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Sphere",
+            "Cube",
+            "Frame"
+          ]
+        },
+        "MarkerSize": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MarkerSize_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicVisPropType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "SimpleVisualProperties",
+            "AdvancedVisualProperties"
+          ]
+        },
+        "GraphicDiffuseColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicDiffuseColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicOpacity": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicOpacity_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicSpecularColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicSpecularColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicAmbientColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicAmbientColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicEmissiveColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicEmissiveColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicShininess": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicShininess_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "DoExposeReferenceFrame": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SerializedFrames": {
+          "type": "string",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "sphere": {
+      "ok": true,
+      "path": "sm_lib/Body Elements/Spherical Solid",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "SphereRadius": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphereRadius_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphereRadiusUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ExportEntireGeometry": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "InertiaType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "CalculateFromGeometry",
+            "Custom",
+            "PointMass"
+          ]
+        },
+        "BasedOnType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Density",
+            "Mass"
+          ]
+        },
+        "Density": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Density_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "DensityUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Mass": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Mass_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "MassUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CenterOfMass": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CenterOfMass_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "CenterOfMassUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MomentsOfInertia": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MomentsOfInertia_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "MomentsOfInertiaUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ProductsOfInertia": {
+          "type": "string",
+          "prompt": ""
+        },
+        "ProductsOfInertia_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "ProductsOfInertiaUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "FromGeometry",
+            "Marker",
+            "None"
+          ]
+        },
+        "MarkerShape": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Sphere",
+            "Cube",
+            "Frame"
+          ]
+        },
+        "MarkerSize": {
+          "type": "string",
+          "prompt": ""
+        },
+        "MarkerSize_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicVisPropType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "SimpleVisualProperties",
+            "AdvancedVisualProperties"
+          ]
+        },
+        "GraphicDiffuseColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicDiffuseColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicOpacity": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicOpacity_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicSpecularColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicSpecularColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicAmbientColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicAmbientColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicEmissiveColor": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicEmissiveColor_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GraphicShininess": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GraphicShininess_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "DoExposeReferenceFrame": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SerializedFrames": {
+          "type": "string",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "contact": {
+      "ok": true,
+      "path": "sm_lib/Forces and Torques/Spatial Contact Force",
+      "n_lconn": 1,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "SenseSeparationDistance": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "NormalForceType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "SmoothSpringDamper",
+            "ProvidedByInput"
+          ]
+        },
+        "NormalStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "NormalStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "NormalStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "NormalDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "NormalDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "NormalDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "NormalTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "NormalTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "NormalTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "FrictionType": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "None",
+            "SmoothStickSlip",
+            "ProvidedByInput"
+          ]
+        },
+        "CoefficientOfStaticFriction": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CoefficientOfStaticFriction_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "CoefficientOfDynamicFriction": {
+          "type": "string",
+          "prompt": ""
+        },
+        "CoefficientOfDynamicFriction_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "FrictionalCriticalVelocity": {
+          "type": "string",
+          "prompt": ""
+        },
+        "FrictionalCriticalVelocity_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "FrictionalCriticalVelocityUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SenseContactSignal": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SensePenetrationDepth": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseNormalVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseTangentialVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SensingForceTorqueDirection": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "FollowerOnBase",
+            "BaseOnFollower"
+          ]
+        },
+        "SensingForceTorqueResolutionFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseFrame",
+            "FollowerFrame",
+            "ContactFrame"
+          ]
+        },
+        "SenseNormalForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseNormalForceMagnitude": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseNormalTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseFrictionalForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseFrictionalForceMagnitude": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseFrictionalTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseTotalForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseTotalTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseContactBaseRotation": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseContactBaseTranslation": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseContactFollowerRotation": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseContactFollowerTranslation": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "ZeroCrossDetectContactStartAndEnd": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "extf": {
+      "ok": true,
+      "path": "sm_lib/Forces and Torques/External Force and Torque",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "EnableForceX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableForceY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableForceZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "ForceResolutionFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "AttachedFrame",
+            "World",
+            "Custom"
+          ]
+        },
+        "EnableTorqueX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableTorqueY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableTorqueZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "EnableTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "TorqueResolutionFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "AttachedFrame",
+            "World",
+            "Custom"
+          ]
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "joint6": {
+      "ok": true,
+      "path": "sm_lib/Joints/6-DOF Joint",
+      "n_lconn": 1,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "JointMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Locked",
+            "Normal",
+            "Disengaged",
+            "ProvidedByInput"
+          ]
+        },
+        "CompositeWrenchDir": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "FollowerOnBase",
+            "BaseOnFollower"
+          ]
+        },
+        "CompositeWrenchFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseFrame",
+            "FollowerFrame"
+          ]
+        },
+        "SenseConstraintForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseConstraintTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseTotalForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseTotalTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxPositionTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxPositionTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PxPositionTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxPositionTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxPositionTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxVelocityTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxVelocityTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PxVelocityTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxVelocityTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxVelocityTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxEquilibriumPosition": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxEquilibriumPosition_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxEquilibriumPositionUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxSpringStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxSpringStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxSpringStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxDampingCoefficient": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxDampingCoefficient_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxDampingCoefficientUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxLowerLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxLowerLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxLowerLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxLowerLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxLowerLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxLowerLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxUpperLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxUpperLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxUpperLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxUpperLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxUpperLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PxUpperLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PxTorqueActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "NoTorque",
+            "InputTorque",
+            "ComputedTorque"
+          ]
+        },
+        "PxMotionActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "InputMotion",
+            "ComputedMotion"
+          ]
+        },
+        "PxSensePosition": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxSenseVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxSenseAcceleration": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxSenseTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxSenseLowerLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PxSenseUpperLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PyPositionTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PyPositionTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PyPositionTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyPositionTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyPositionTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyVelocityTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PyVelocityTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PyVelocityTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyVelocityTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyVelocityTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyEquilibriumPosition": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyEquilibriumPosition_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyEquilibriumPositionUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PySpringStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PySpringStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PySpringStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyDampingCoefficient": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyDampingCoefficient_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyDampingCoefficientUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PyLowerLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyLowerLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyLowerLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyLowerLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyLowerLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyLowerLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PyUpperLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyUpperLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyUpperLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyUpperLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyUpperLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PyUpperLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PyTorqueActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "NoTorque",
+            "InputTorque",
+            "ComputedTorque"
+          ]
+        },
+        "PyMotionActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "InputMotion",
+            "ComputedMotion"
+          ]
+        },
+        "PySensePosition": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PySenseVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PySenseAcceleration": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PySenseTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PySenseLowerLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PySenseUpperLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzPositionTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzPositionTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PzPositionTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzPositionTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzPositionTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzVelocityTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzVelocityTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "PzVelocityTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzVelocityTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzVelocityTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzEquilibriumPosition": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzEquilibriumPosition_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzEquilibriumPositionUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzSpringStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzSpringStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzSpringStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzDampingCoefficient": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzDampingCoefficient_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzDampingCoefficientUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzLowerLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzLowerLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzLowerLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzLowerLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzLowerLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzLowerLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzUpperLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzUpperLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzUpperLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzUpperLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzUpperLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "PzUpperLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "PzTorqueActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "NoTorque",
+            "InputTorque",
+            "ComputedTorque"
+          ]
+        },
+        "PzMotionActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "InputMotion",
+            "ComputedMotion"
+          ]
+        },
+        "PzSensePosition": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzSenseVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzSenseAcceleration": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzSenseTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzSenseLowerLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "PzSenseUpperLimitTorqueForce": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphPositionTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphPositionTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "SphPositionTargetRotationMethod": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "None",
+            "AlignedAxes",
+            "StandardAxis",
+            "ArbitraryAxis",
+            "RotationSequence",
+            "RotationMatrix",
+            "Quaternion"
+          ]
+        },
+        "SphPositionTargetFollAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphPositionTargetBaseAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphPositionTargetFollAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphPositionTargetBaseAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphPositionTargetRotationStandardAxis": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphPositionTargetRotationAngle": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationAngle_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphPositionTargetRotationAngleUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationArbitraryAxis": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationArbitraryAxis_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphPositionTargetRotationSequenceAxes": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseAxes",
+            "FollowerAxes"
+          ]
+        },
+        "SphPositionTargetRotationSequence": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "XYX",
+            "XYZ",
+            "XZX",
+            "XZY",
+            "YXY",
+            "YXZ",
+            "YZX",
+            "YZY",
+            "ZXY",
+            "ZXZ",
+            "ZYX",
+            "ZYZ"
+          ]
+        },
+        "SphPositionTargetRotationSequenceAngles": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationSequenceAngles_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphPositionTargetRotationSequenceAnglesUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationMatrix": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetRotationMatrix_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphPositionTargetQuaternion": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphPositionTargetQuaternion_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphVelocityTargetSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphVelocityTargetPriority": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Low",
+            "High"
+          ]
+        },
+        "SphVelocityTargetValue": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphVelocityTargetValue_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphVelocityTargetValueUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphVelocityTargetInFollowerFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "off",
+            "on"
+          ]
+        },
+        "SphEqPosRotationMethod": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "None",
+            "AlignedAxes",
+            "StandardAxis",
+            "ArbitraryAxis",
+            "RotationSequence",
+            "RotationMatrix",
+            "Quaternion"
+          ]
+        },
+        "SphEqPosFollAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphEqPosBaseAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphEqPosFollAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphEqPosBaseAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphEqPosRotationStandardAxis": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "SphEqPosRotationAngle": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationAngle_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphEqPosRotationAngleUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationArbitraryAxis": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationArbitraryAxis_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphEqPosRotationSequenceAxes": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseAxes",
+            "FollowerAxes"
+          ]
+        },
+        "SphEqPosRotationSequence": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "XYX",
+            "XYZ",
+            "XZX",
+            "XZY",
+            "YXY",
+            "YXZ",
+            "YZX",
+            "YZY",
+            "ZXY",
+            "ZXZ",
+            "ZYX",
+            "ZYZ"
+          ]
+        },
+        "SphEqPosRotationSequenceAngles": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationSequenceAngles_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphEqPosRotationSequenceAnglesUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationMatrix": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosRotationMatrix_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphEqPosQuaternion": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphEqPosQuaternion_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphSpringStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphSpringStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphSpringStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphDampingCoefficient": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphDampingCoefficient_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphDampingCoefficientUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphLowerLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphLowerLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphLowerLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphLowerLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphLowerLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphLowerLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitSpecify": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphUpperLimitBound": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitBound_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphUpperLimitBoundUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitStiffness": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitStiffness_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphUpperLimitStiffnessUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitDamping": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitDamping_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphUpperLimitDampingUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitTransitionRegionWidth": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphUpperLimitTransitionRegionWidth_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "SphUpperLimitTransitionRegionWidthUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "SphTorqueActuationMode": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "NoTorque",
+            "InputTorque"
+          ]
+        },
+        "SphActuateTorqueX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphActuateTorqueY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphActuateTorqueZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphActuateTorque": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphActuationFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseFrame",
+            "FollowerFrame"
+          ]
+        },
+        "SphSensePosition": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseVelocityX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseVelocityY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseVelocityZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseVelocity": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseAccelerationX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseAccelerationY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseAccelerationZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseAcceleration": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseLowerLimitTorqueMag": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSenseUpperLimitTorqueMag": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SphSensingFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseFrame",
+            "FollowerFrame"
+          ]
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "xform": {
+      "ok": true,
+      "path": "sm_lib/Frames and Transforms/Rigid Transform",
+      "n_lconn": 1,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "RotationMethod": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "None",
+            "AlignedAxes",
+            "StandardAxis",
+            "ArbitraryAxis",
+            "RotationSequence",
+            "RotationMatrix",
+            "Quaternion"
+          ]
+        },
+        "FollAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "BaseAlignAxisA": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "FollAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "BaseAlignAxisB": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "RotationStandardAxis": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "RotationAngle": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationAngle_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "RotationAngleUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationArbitraryAxis": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationArbitraryAxis_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "RotationSequenceAxes": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "BaseAxes",
+            "FollowerAxes"
+          ]
+        },
+        "RotationSequence": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "XYX",
+            "XYZ",
+            "XZX",
+            "XZY",
+            "YXY",
+            "YXZ",
+            "YZX",
+            "YZY",
+            "ZXY",
+            "ZXZ",
+            "ZYX",
+            "ZYZ"
+          ]
+        },
+        "RotationSequenceAngles": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationSequenceAngles_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "RotationSequenceAnglesUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationMatrix": {
+          "type": "string",
+          "prompt": ""
+        },
+        "RotationMatrix_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "Quaternion": {
+          "type": "string",
+          "prompt": ""
+        },
+        "Quaternion_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationMethod": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "None",
+            "Cartesian",
+            "StandardAxis",
+            "Cylindrical"
+          ]
+        },
+        "TranslationCartesianOffset": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationCartesianOffset_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationCartesianOffsetUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationStandardAxis": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "+X",
+            "-X",
+            "+Y",
+            "-Y",
+            "+Z",
+            "-Z"
+          ]
+        },
+        "TranslationStandardOffset": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationStandardOffset_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationStandardOffsetUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationROffset": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationROffset_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationROffsetUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationThetaOffset": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationThetaOffset_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationThetaOffsetUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationZOffset": {
+          "type": "string",
+          "prompt": ""
+        },
+        "TranslationZOffset_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "TranslationZOffsetUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "sensor": {
+      "ok": true,
+      "path": "sm_lib/Frames and Transforms/Transform Sensor",
+      "n_lconn": 1,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "ObservationFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "World",
+            "Base",
+            "Follower"
+          ]
+        },
+        "ExpressedInFrame": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "World",
+            "Base",
+            "Follower"
+          ]
+        },
+        "RotationSequence": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "XYX",
+            "XYZ",
+            "XZX",
+            "XZY",
+            "YXY",
+            "YXZ",
+            "YZX",
+            "YZY",
+            "ZXY",
+            "ZXZ",
+            "ZYX",
+            "ZYZ"
+          ]
+        },
+        "SenseAngle": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAxis": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseQ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseR": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRotationSequence": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseOmegaX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseOmegaY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseOmegaZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseOmega": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseQDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRotationSequenceDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAlphaX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAlphaY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAlphaZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAlpha": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseQDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseX": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseY": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseXYZ": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRad": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAzim": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseDist": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseInc": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseXDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseYDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseZDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseXYZDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRadDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAzimDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseDistDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseIncDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseXDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseYDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseZDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseXYZDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseRadDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseAzimDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseDistDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "SenseIncDDot": {
+          "type": "boolean",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "mech": {
+      "ok": true,
+      "path": "sm_lib/Utilities/Mechanism Configuration",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "UniformGravity": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "Constant",
+            "TimeVarying",
+            "None"
+          ]
+        },
+        "GravityVector": {
+          "type": "string",
+          "prompt": ""
+        },
+        "GravityVector_conf": {
+          "type": "enum",
+          "prompt": "",
+          "enum": [
+            "compiletime",
+            "runtime"
+          ]
+        },
+        "GravityVectorUnits": {
+          "type": "string",
+          "prompt": ""
+        },
+        "LinearizationDelta": {
+          "type": "string",
+          "prompt": ""
+        },
+        "JointModeTransitionNonlinearIterations": {
+          "type": "string",
+          "prompt": ""
+        },
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "world": {
+      "ok": true,
+      "path": "sm_lib/Frames and Transforms/World Frame",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "BlockFunction": {
+          "type": "string",
+          "prompt": ""
+        }
+      }
+    },
+    "solver": {
+      "ok": true,
+      "path": "nesl_utility/Solver Configuration",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 0,
+      "n_outport": 0,
+      "params": {
+        "PhysicalDomain": {
+          "type": "string",
+          "prompt": "PhysicalDomain"
+        },
+        "SubClassName": {
+          "type": "string",
+          "prompt": "SubClassName"
+        },
+        "LeftPortType": {
+          "type": "string",
+          "prompt": "LeftPortType"
+        },
+        "RightPortType": {
+          "type": "string",
+          "prompt": "RightPortType"
+        },
+        "Tones": {
+          "type": "string",
+          "prompt": "Tones"
+        },
+        "Harmonics": {
+          "type": "string",
+          "prompt": "Harmonics"
+        },
+        "SimulateNoise": {
+          "type": "boolean",
+          "prompt": "SimulateNoise"
+        },
+        "IndexReductionMethod": {
+          "type": "enum",
+          "prompt": "IndexReductionMethod",
+          "enum": [
+            "None",
+            "DerivativeReplacement",
+            "Projection"
+          ]
+        },
+        "DoDC": {
+          "type": "boolean",
+          "prompt": "DoDC"
+        },
+        "ResidualTolerance": {
+          "type": "string",
+          "prompt": "ResidualTolerance"
+        },
+        "ConsistencyTolSource": {
+          "type": "enum",
+          "prompt": "ConsistencyTolSource",
+          "enum": [
+            "LOCAL",
+            "GLOBAL"
+          ]
+        },
+        "ConsistencyAbsTol": {
+          "type": "string",
+          "prompt": "ConsistencyAbsTol"
+        },
+        "ConsistencyRelTol": {
+          "type": "string",
+          "prompt": "ConsistencyRelTol"
+        },
+        "ConsistencyTolFactor": {
+          "type": "string",
+          "prompt": "ConsistencyTolFactor"
+        },
+        "UseLocalSolver": {
+          "type": "boolean",
+          "prompt": "UseLocalSolver"
+        },
+        "LocalSolverChoice": {
+          "type": "enum",
+          "prompt": "LocalSolverChoice",
+          "enum": [
+            "NE_BACKWARD_EULER_ADVANCER",
+            "NE_TRAPEZOIDAL_ADVANCER",
+            "NE_NDF2_ADVANCER",
+            "NE_VARIABLE_STEP_ADVANCER",
+            "NE_PARTITIONING_ADVANCER",
+            "NE_BACKWARD_EULER_INTERVAL_ADVANCER"
+          ]
+        },
+        "ResolveIndetEquations": {
+          "type": "boolean",
+          "prompt": "ResolveIndetEquations"
+        },
+        "FunctionEvalNumThread": {
+          "type": "string",
+          "prompt": "FunctionEvalNumThread"
+        },
+        "LocalSolverSampleTime": {
+          "type": "string",
+          "prompt": "LocalSolverSampleTime"
+        },
+        "DoFixedCost": {
+          "type": "boolean",
+          "prompt": "DoFixedCost"
+        },
+        "MaxNonlinIter": {
+          "type": "string",
+          "prompt": "MaxNonlinIter"
+        },
+        "MaxModeIter": {
+          "type": "string",
+          "prompt": "MaxModeIter"
+        },
+        "ComputeImpulses": {
+          "type": "boolean",
+          "prompt": "ComputeImpulses"
+        },
+        "ImpulseIterations": {
+          "type": "string",
+          "prompt": "ImpulseIterations"
+        },
+        "LinearAlgebra": {
+          "type": "enum",
+          "prompt": "LinearAlgebra",
+          "enum": [
+            "auto",
+            "Sparse",
+            "Full"
+          ]
+        },
+        "LinearAlgebraNumThread": {
+          "type": "string",
+          "prompt": "LinearAlgebraNumThread"
+        },
+        "EquationFormulation": {
+          "type": "enum",
+          "prompt": "EquationFormulation",
+          "enum": [
+            "NE_TIME_EF",
+            "NE_FREQUENCY_TIME_EF"
+          ]
+        },
+        "DelaysMemoryBudget": {
+          "type": "string",
+          "prompt": "DelaysMemoryBudget"
+        },
+        "AutomaticFiltering": {
+          "type": "boolean",
+          "prompt": "AutomaticFiltering"
+        },
+        "FilteringTimeConstant": {
+          "type": "string",
+          "prompt": "FilteringTimeConstant"
+        },
+        "PartitionStorageMethod": {
+          "type": "enum",
+          "prompt": "PartitionStorageMethod",
+          "enum": [
+            "AS_NEEDED",
+            "EXHAUSTIVE"
+          ]
+        },
+        "PartitionMemoryBudget": {
+          "type": "string",
+          "prompt": "PartitionMemoryBudget"
+        },
+        "PartitionMethod": {
+          "type": "enum",
+          "prompt": "PartitionMethod",
+          "enum": [
+            "BALANCED",
+            "FAST",
+            "ALG_EQS",
+            "STABLE",
+            "MERGE",
+            "MULTICORE",
+            "ROBUST"
+          ]
+        },
+        "MultibodyUseLocalSolver": {
+          "type": "boolean",
+          "prompt": "MultibodyUseLocalSolver"
+        },
+        "MultibodyLocalSolverChoice": {
+          "type": "enum",
+          "prompt": "MultibodyLocalSolverChoice",
+          "enum": [
+            "ODE1",
+            "ODE2",
+            "ODE3",
+            "ODE4",
+            "ODE5",
+            "ODE8"
+          ]
+        },
+        "MultibodyLocalSolverSampleTime": {
+          "type": "string",
+          "prompt": "MultibodyLocalSolverSampleTime"
+        }
+      }
+    },
+    "sl2ps": {
+      "ok": true,
+      "path": "nesl_utility/Simulink-PS Converter",
+      "n_lconn": 0,
+      "n_rconn": 1,
+      "n_inport": 1,
+      "n_outport": 0,
+      "params": {
+        "PhysicalDomain": {
+          "type": "string",
+          "prompt": "PhysicalDomain"
+        },
+        "SubClassName": {
+          "type": "string",
+          "prompt": "SubClassName"
+        },
+        "LeftPortType": {
+          "type": "string",
+          "prompt": "LeftPortType"
+        },
+        "RightPortType": {
+          "type": "string",
+          "prompt": "RightPortType"
+        },
+        "PseudoPeriodic": {
+          "type": "boolean",
+          "prompt": "PseudoPeriodic"
+        },
+        "Frequencies": {
+          "type": "string",
+          "prompt": "Frequencies"
+        },
+        "NoiseDistribution": {
+          "type": "enum",
+          "prompt": "NoiseDistribution",
+          "enum": [
+            "none",
+            "white",
+            "pwl"
+          ]
+        },
+        "NoiseParameters": {
+          "type": "string",
+          "prompt": "NoiseParameters"
+        },
+        "Unit": {
+          "type": "string",
+          "prompt": "Unit"
+        },
+        "AffineConversion": {
+          "type": "boolean",
+          "prompt": "AffineConversion"
+        },
+        "FilteringAndDerivatives": {
+          "type": "enum",
+          "prompt": "FilteringAndDerivatives",
+          "enum": [
+            "provide",
+            "filter",
+            "zero"
+          ]
+        },
+        "SimscapeFilterOrder": {
+          "type": "enum",
+          "prompt": "SimscapeFilterOrder",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        "InputFilterTimeConstant": {
+          "type": "string",
+          "prompt": "InputFilterTimeConstant"
+        },
+        "UdotUserProvided": {
+          "type": "enum",
+          "prompt": "UdotUserProvided",
+          "enum": [
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      }
+    },
+    "ps2sl": {
+      "ok": true,
+      "path": "nesl_utility/PS-Simulink Converter",
+      "n_lconn": 1,
+      "n_rconn": 0,
+      "n_inport": 0,
+      "n_outport": 1,
+      "params": {
+        "PhysicalDomain": {
+          "type": "string",
+          "prompt": "PhysicalDomain"
+        },
+        "SubClassName": {
+          "type": "string",
+          "prompt": "SubClassName"
+        },
+        "LeftPortType": {
+          "type": "string",
+          "prompt": "LeftPortType"
+        },
+        "RightPortType": {
+          "type": "string",
+          "prompt": "RightPortType"
+        },
+        "PseudoPeriodic": {
+          "type": "boolean",
+          "prompt": "PseudoPeriodic"
+        },
+        "Frequencies": {
+          "type": "string",
+          "prompt": "Frequencies"
+        },
+        "VectorFormat": {
+          "type": "enum",
+          "prompt": "VectorFormat",
+          "enum": [
+            "inherit",
+            "1-D array"
+          ]
+        },
+        "Unit": {
+          "type": "string",
+          "prompt": "Unit"
+        },
+        "AffineConversion": {
+          "type": "boolean",
+          "prompt": "AffineConversion"
+        }
+      }
+    }
+  },
+  "robotics": {
+    "ur10e_ok": true,
+    "ur10e_num_bodies": 10,
+    "ur10e_body_names": [
+      "base",
+      "base_link_inertia",
+      "shoulder_link",
+      "upper_arm_link",
+      "forearm_link",
+      "wrist_1_link",
+      "wrist_2_link",
+      "wrist_3_link",
+      "flange",
+      "tool0"
+    ]
+  }
+}

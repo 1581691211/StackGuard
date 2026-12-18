@@ -1,0 +1,31 @@
+=== StackGuard V1.0 Simscape Multibody Stage 1 ===
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+
+[Step 0] Probing R2026b Simscape Multibody blocks & UR10e...
+  UR10e available: 1
+
+[Step 1 / SC1] Single-box Coulomb sliding (0.6x0.6x0.3m, 30kg, mu=0.50)...
+  k1e5_v1e4  | onset=0.5221 g (err=+4.42%) | slip=133.50 mm (theory 133.25, +0.19%) | 1.26s
+  k1e6_v1e4  | onset=0.5223 g (err=+4.46%) | slip=133.37 mm (theory 133.25, +0.09%) | 0.99s
+  k1e7_v1e4  | onset=0.5223 g (err=+4.46%) | slip=133.36 mm (theory 133.25, +0.08%) | 1.12s
+  k1e6_v1e5  | onset=0.5227 g (err=+4.53%) | slip=133.27 mm (theory 133.25, +0.02%) | 0.95s
+  k1e6_v1e3  | onset=0.5196 g (err=+3.91%) | slip=134.21 mm (theory 133.25, +0.72%) | 0.98s
+  SC1 spread across k & v_th: 0.62%
+
+[Step 2 / SC2] Tall block overturning, Housner 2-deg rocking & impulse...
+  SC2a quasi-static tipping: a*=0.2543 g [0.2539, 0.2547] (theory=0.2500 g, err=+1.72%)
+  SC2b Housner 2-deg (k=1e+06): t_1/4=0.11271 s (theory=0.11706 s, err=-3.72%) | 1.39s
+  SC2b Housner 2-deg (k=1e+07): t_1/4=0.11267 s (theory=0.11706 s, err=-3.75%) | 1.17s
+  SC2c impulse overturning (tp=0.04s): dv_c=0.5592 m/s [0.5578, 0.5605] (theory=0.5066, err=+10.38%)
+
+[Step 3 / SC3] 4-fixture 3D multi-box static settling (0.30 s, a=0)...
+  bridge_0    | dz=0.165 mm | slip=0.009 mm | tilt=0.0024 deg | pass=1 | 2.89s
+  bridge_1    | dz=0.172 mm | slip=0.001 mm | tilt=0.0002 deg | pass=1 | 2.58s
+  edge_0_m20  | dz=0.229 mm | slip=0.707 mm | tilt=0.0876 deg | pass=0 | 1.51s
+  diag_band   | dz=0.149 mm | slip=0.000 mm | tilt=0.0000 deg | pass=1 | 1.91s
+
+[Step 4 / SC4] Headline diag_band 3D proof @ 0.23 g (4-axis says 0.2625 g SAFE; SOCP 315 deg = 0.1945 g)...
+  diag_band @   0 deg (0.23 g): max_tilt=  0.04 deg | max_slip=   0.4 mm | toppled=0 | 2.72s
+  diag_band @ 315 deg (0.23 g): max_tilt= 10.21 deg | max_slip= 111.7 mm | toppled=1 | 3.13s
+
+=== Stage 1 Finished (completed) in 44.9 s ===

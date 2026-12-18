@@ -1,0 +1,52 @@
+=== StackGuard V1.0 Simscape Multibody Stage 2 ===
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+
+[Part A] 4-layout x 3-mass-point ramp vs 0.2s pulse calibration...
+  bridge_0   all_low     90.0deg | SOCP=0.5152g | Ramp=0.5128g (1.00x,toppled) | Pulse=0.7507g (1.46x,toppled)
+  bridge_0   all_high    90.0deg | SOCP=0.5152g | Ramp=0.5128g (1.00x,toppled) | Pulse=0.7507g (1.46x,toppled)
+  bridge_0   socp_worst  90.0deg | SOCP=0.5152g | Ramp=0.5128g (1.00x,toppled) | Pulse=0.7507g (1.46x,toppled)
+  bridge_0   socp_worst   0.0deg | SOCP=0.5152g | Ramp=0.5289g (1.03x,slipped) | Pulse=0.8272g (1.61x,slipped)
+  bridge_1   all_low    270.0deg | SOCP=0.7335g | Ramp=0.7645g (1.04x,slipped) | Pulse=1.1776g (1.61x,slipped)
+  bridge_1   all_high   270.0deg | SOCP=0.7335g | Ramp=0.7645g (1.04x,slipped) | Pulse=1.1776g (1.61x,slipped)
+  bridge_1   socp_worst 270.0deg | SOCP=0.6516g | Ramp=0.6791g (1.04x,slipped) | Pulse=0.8721g (1.34x,toppled)
+  bridge_1   socp_worst   0.0deg | SOCP=0.7429g | Ramp=0.7510g (1.01x,toppled) | Pulse=1.0603g (1.43x,slipped)
+  edge_0_m20 all_low    180.0deg | SOCP=0.0622g | Ramp=0.0657g (1.06x,toppled) | Pulse=0.1484g (2.39x,toppled)
+  edge_0_m20 all_high   180.0deg | SOCP=0.0622g | Ramp=0.0657g (1.06x,toppled) | Pulse=0.1419g (2.28x,toppled)
+  edge_0_m20 socp_worst 180.0deg | SOCP=0.0566g | Ramp=0.0582g (1.03x,toppled) | Pulse=0.1169g (2.07x,toppled)
+  edge_0_m20 socp_worst   0.0deg | SOCP=0.6320g | Ramp=0.6290g (1.00x,toppled) | Pulse=0.8833g (1.40x,toppled)
+  diag_band  all_low    315.0deg | SOCP=0.2013g | Ramp=0.2192g (1.09x,slipped) | Pulse=0.4128g (2.05x,toppled)
+  diag_band  all_high   315.0deg | SOCP=0.2002g | Ramp=0.2180g (1.09x,slipped) | Pulse=0.3927g (1.96x,slipped)
+  diag_band  socp_worst 315.0deg | SOCP=0.1945g | Ramp=0.2118g (1.09x,slipped) | Pulse=0.3872g (1.99x,slipped)
+  diag_band  socp_worst   0.0deg | SOCP=0.2625g | Ramp=0.2859g (1.09x,slipped) | Pulse=0.5305g (2.02x,toppled)
+
+[Part B] Polar calibration curves (diag_band 16-dir & bridge_1 8-dir)...
+  Polar diag_band : 16 ramp angles [min=0.2122g, max=0.5873g], 8 pulse angles
+  Polar bridge_1  : 8 ramp angles [min=0.6593g, max=0.7516g], 0 pulse angles
+
+[Part C] MaxStep/2 convergence audit (7.5e-5 s vs 1.5e-4 s)...
+  bridge_0   @  90.0deg | MaxStep 150us=0.5128g vs 75us=0.5152g | diff=0.47% (pass=1)
+  bridge_1   @ 270.0deg | MaxStep 150us=0.6791g vs 75us=0.6823g | diff=0.47% (pass=1)
+  edge_0_m20 @ 180.0deg | MaxStep 150us=0.0582g vs 75us=0.0588g | diff=1.02% (pass=1)
+  diag_band  @ 315.0deg | MaxStep 150us=0.2118g vs 75us=0.2128g | diff=0.47% (pass=1)
+
+[Part D] Rocking-ratchet multi-pulse test below single-pulse threshold...
+  edge_0_m20 N= 1 @ 0.0481g (0.85*disk) | max_tilt=  0.09deg | slip=  0.6mm | settled
+  edge_0_m20 N= 3 @ 0.0481g (0.85*disk) | max_tilt=  0.09deg | slip=  0.6mm | settled
+  edge_0_m20 N= 5 @ 0.0481g (0.85*disk) | max_tilt=  0.09deg | slip=  0.6mm | settled
+  edge_0_m20 N= 8 @ 0.0481g (0.85*disk) | max_tilt=  0.09deg | slip=  0.6mm | settled
+  edge_0_m20 N=10 @ 0.0481g (0.85*disk) | max_tilt=  0.09deg | slip=  0.6mm | settled
+  diag_band  N= 1 @ 0.1653g (0.85*disk) | max_tilt=  0.02deg | slip=  0.2mm | settled
+  diag_band  N= 3 @ 0.1653g (0.85*disk) | max_tilt=  0.02deg | slip=  0.2mm | settled
+  diag_band  N= 5 @ 0.1653g (0.85*disk) | max_tilt=  0.02deg | slip=  0.2mm | settled
+  diag_band  N= 8 @ 0.1653g (0.85*disk) | max_tilt=  0.02deg | slip=  0.2mm | settled
+  diag_band  N=10 @ 0.1653g (0.85*disk) | max_tilt=  0.02deg | slip=  0.2mm | settled
+
+=== Pre-Registered Gates E1-E6 Summary ===
+  E1 (no ramp < 0.90*disk_lower): pass=1 (min ratio=1.000)
+  E2 (ramp in [0.95*socp, 1.15*socp] fraction): 100.0%
+  E3 (4-layout rank Spearman >= 0.80, same min): rho=1.000, same_min=1, pass=1
+  E4 (ramp vs pulse mass-corner divergence detected): 0 layouts diverged
+  E6 (diag_band M4/A_ramp(315) >= 1.25): ratio=1.240, pass=0
+  Conv (all MaxStep/2 diff < 5%): max_diff=1.02%, pass=1
+
+=== Stage 2 Finished (completed) in 1268.2 s ===

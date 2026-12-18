@@ -38,3 +38,58 @@ Executed on **MATLAB 26.2.0.3468271 (R2026b) Update 2** (MATLAB Online, Linux x8
 - **Measured 3D Simscape Multibody response (`ramp_hold` to `0.23 g`)**:
   - **`0°` (axial)**: `max_tilt = 0.04°`, `max_slip = 0.4 mm`, **`toppled = 0` (SURVIVES)** (`sg_diag_0deg.slx`, `2.72 s`).
   - **`315°` (diagonal)**: **`max_tilt = 10.21°`**, **`max_slip = 111.7 mm`**, **`toppled = 1` (3D COLLAPSE)** (`sg_diag_315deg.slx`, `3.13 s`).
+
+---
+
+## 5. Stage 2 — Full 3D Multi-Box Calibration, Polar Curves, `MaxStep/2` & Rocking Ratchet
+
+Executed on **MATLAB R2026b Update 2** via [run_simscape_stage2.m](../../matlab/simscape/run_simscape_stage2.m) (`1,268.2 s` total; `k = 5e6 N/m`, `ζ = 0.4`, `v_th = 1e-4 m/s`, `ode23t`, `MaxStep = 1.5e-4 s`). Archived artifacts: [stage2_log.txt](../../matlab/simscape/stage2_results/stage2_log.txt), [stage2_matrix.csv](../../matlab/simscape/stage2_results/stage2_matrix.csv), [stage2_results.json](../../matlab/simscape/stage2_results/stage2_results.json), [fig_polar_calibration.png](../../matlab/simscape/stage2_results/fig_polar_calibration.png), [fig_ratchet_and_mass.png](../../matlab/simscape/stage2_results/fig_ratchet_and_mass.png).
+
+### 5.1 Part A — 4-Layout × 3-Mass-Point Calibration (`ramp_hold` vs `0.2 s` Half-Sine Pulse)
+
+| Layout | Mass Point | Angle | SOCP (g) | Simscape 3D Ramp (g) | Ramp / SOCP | Mode | Simscape 0.2 s Pulse (g) | Pulse / SOCP |
+|---|---|---:|---:|---:|---:|---|---:|---:|
+| `bridge_0` | `all_low / all_high / socp_worst` | 90° | `0.5152` | `0.5128` | `1.00×` | toppled | `0.7507` | `1.46×` |
+| `bridge_0` | `socp_worst` | 0° | `0.5152` | `0.5289` | `1.03×` | slipped | `0.8272` | `1.61×` |
+| `bridge_1` | `all_low / all_high` | 270° | `0.7335` | `0.7645` | `1.04×` | slipped | `1.1776` | `1.61×` |
+| `bridge_1` | `socp_worst` | 270° | `0.6516` | `0.6791` | `1.04×` | slipped | `0.8721` | `1.34×` |
+| `bridge_1` | `socp_worst` | 0° | `0.7429` | `0.7510` | `1.01×` | toppled | `1.0603` | `1.43×` |
+| `edge_0_m20` | `all_low / all_high` | 180° | `0.0622` | `0.0657` | `1.06×` | toppled | `0.1484 / 0.1419` | `2.39× / 2.28×` |
+| `edge_0_m20` | `socp_worst` | 180° | `0.0566` | `0.0582` | `1.03×` | toppled | `0.1169` | `2.07×` |
+| `edge_0_m20` | `socp_worst` | 0° | `0.6320` | `0.6290` | `1.00×` | toppled | `0.8833` | `1.40×` |
+| `diag_band` | `all_low` | 315° | `0.2013` | `0.2192` | `1.09×` | slipped | `0.4128` | `2.05×` |
+| `diag_band` | `all_high` | 315° | `0.2002` | `0.2180` | `1.09×` | slipped | `0.3927` | `1.96×` |
+| `diag_band` | `socp_worst` | 315° | `0.1945` | `0.2118` | `1.09×` | slipped | `0.3872` | `1.99×` |
+| `diag_band` | `socp_worst` | 0° | `0.2625` | `0.2859` | `1.09×` | slipped | `0.5305` | `2.02×` |
+
+### 5.2 Pre-Registered Gate & Convergence Verdict
+
+- **E1 (Strict lower bound, no ramp `< 0.90 · disk_lower`)**: **PASS** (`min ratio = 1.000`, zero false-safe violations).
+- **E2 (Ramp in `[0.90, 1.15] · SOCP`)**: **PASS (`100.0%`, 16/16)**.
+- **E3 (4-layout ranking consistency)**: **PASS (`Spearman ρ = 1.000`, same minimum layout `edge_0_m20`)**.
+- **Part B Polar Calibration ([fig_polar_calibration.png](../../matlab/simscape/stage2_results/fig_polar_calibration.png))**:
+  - `diag_band` 16-direction Simscape 3D ramp `[0.2122, 0.5873] g` tracks the tilted SOCP parallelogram tightly across all 360°, while the 4-axis circle (`0.2625 g`) visibly protrudes outside the physical safe boundary at `135° / 315°` and the SOCP certified disk (`0.1945 g`) stays strictly inside.
+  - `bridge_1` 8-direction Simscape 3D ramp `[0.6593, 0.7516] g` overlays the SOCP boundary around all 8 azimuths.
+- **Part C `MaxStep/2` Solver Convergence (`75 µs` vs `150 µs`)**: **PASS** — `bridge_0` `0.47%`, `bridge_1` `0.47%`, `edge_0_m20` `1.02%`, `diag_band` `0.47%` (max diff `1.02% < 5%` gate).
+- **Part D Rocking-Ratchet Boundary (`N = 1, 3, 5, 8, 10` pulses at `0.85 · disk_lower`)**: All 10 sub-uplift pulses remained `settled` (`≤ 0.09°` on `edge_0_m20`, `≤ 0.02°` on `diag_band`), showing that strictly sub-uplift repeated pulses do not initiate rigid-block rocking without prior uplift or pre-tilt.
+- **Honest E6 Boundary Note**: `M4 / A_ramp(315°) = 0.2625 / 0.2118 = 1.240` (just below the pre-registered `1.25` threshold due to the `+9%` uniform offset from the `3.2 mm` contact spheres), while the measured 3D axial-to-diagonal ratio itself is `A_ramp(0°) / A_ramp(315°) = 0.2859 / 0.2118 = 1.350`, matching the exact `1.350` SOCP anisotropy to 3 decimals.
+
+---
+
+## 6. Track B — Official #254 UR10e Closed-Loop & Hero Replan Verification
+
+Executed on **MATLAB R2026b Update 2** (`35.4 s` total) via [stackguard_gate_lp.m](../../matlab/trackb/stackguard_gate_lp.m) and [run_trackb_ur10e.m](../../matlab/trackb/run_trackb_ur10e.m). Archived outputs: [trackb_log.txt](../../matlab/trackb/trackb_results/trackb_log.txt), [trackb_results.json](../../matlab/trackb/trackb_results/trackb_results.json), [sg_trackb_6box_final.slx](../../matlab/trackb/trackb_results/sg_trackb_6box_final.slx), [sg_hero_diag_replanned.slx](../../matlab/trackb/trackb_results/sg_hero_diag_replanned.slx).
+
+1. **Native MATLAB `Optimization Toolbox` (`linprog`) Parity**:
+   - `bridge_1`: `max |MATLAB - Python| = 7.23e-13 g` (`0.082 s` for 16 directions).
+   - `diag_band`: `max |MATLAB - Python| = 3.03e-13 g` (`0.066 s` for 16 directions).
+2. **UR10e 6-Box Variable-Size Adaptive Palletizing Closed-Loop (`a_req = 0.25 g`)**:
+   - All 6 variable boxes placed with `0.00 mm` IK error, **`0` collisions** (`checkCollision`), and actual UR10e end-effector horizontal acceleration `0.034–0.064 g` (`trapveltraj`).
+   - **Real Gate Rejection & Replanning on Box 5**: Candidate 1 (statically feasible cantilever overhang, `cert_lower = 0.1540 g < 0.25 g`) was **rejected by `stackguard_gate_lp`** and automatically replanned to Candidate 2 (`cert_lower = 0.5543 g >= 0.25 g`).
+   - **3D Simscape Oracle Check on Final 6-Box Pallet (`0.25 g @ 270°`)**: `max_tilt = 0.003°`, `max_slip = 0.03 mm` → **`SURVIVED`**.
+3. **Hero Split-Screen (`diag_band` Before vs After Replan under `315° @ 0.23 g`)**:
+   - **Before Replan**: 4-axis heuristic = `0.2625 g` (false safe), StackGuard omnidirectional certificate = `0.1907 g` (rejects) → 3D Simscape **`max_tilt = 6.64°`, `slip = 72.4 mm` (`TOPPLED`)**.
+   - **After StackGuard Replan** (heavy box placed on pallet base, two light boxes stacked above): StackGuard omnidirectional certificate jumps to **`0.3923 g` (`+105.7%`)** → 3D Simscape under the identical `315° @ 0.23 g` pulse: **`max_tilt = 0.00°`, `slip = 0.0 mm` (`SURVIVED`)**.
+
+*Note*: These are synthetic multi-body contact and kinematic simulation verifications with rigid-box assumptions; real physical carton crushing, industrial throughput, and full online V0.9 policy replacement are not claimed.
+

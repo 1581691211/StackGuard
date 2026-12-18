@@ -1,0 +1,24 @@
+=== StackGuard V1.0 Track B (#254 UR10e Closed-Loop + Simscape Oracle) ===
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+
+[1] Verifying native MATLAB stackguard_gate_lp vs Python SOCP/LP reference...
+  bridge_1   | max|MATLAB-Python|=7.23e-13 g | cert_lower=0.6391g | 4-axis=0.6516g | 0.082s
+  diag_band  | max|MATLAB-Python|=3.03e-13 g | cert_lower=0.1907g | 4-axis=0.2625g | 0.066s
+
+[2] Running UR10e 6-box variable-size palletizing with StackGuard stability gate...
+  Box 1 PLACED | cert=0.5543g (weak=135deg) | IK_err=0.00mm | col=0 | EE_a=0.034g | rej=0
+  Box 2 PLACED | cert=0.5543g (weak=45deg) | IK_err=0.00mm | col=0 | EE_a=0.052g | rej=0
+  Box 3 PLACED | cert=0.5543g (weak=225deg) | IK_err=0.00mm | col=0 | EE_a=0.050g | rej=0
+  Box 4 PLACED | cert=0.5543g (weak=270deg) | IK_err=0.00mm | col=0 | EE_a=0.064g | rej=0
+  Box 5 Candidate 1 REJECTED by StackGuard gate (cert=0.1540g < req=0.25g) -> replanning...
+  Box 5 PLACED | cert=0.5543g (weak=135deg) | IK_err=0.00mm | col=0 | EE_a=0.041g | rej=1
+  Box 6 PLACED | cert=0.5543g (weak=270deg) | IK_err=0.00mm | col=0 | EE_a=0.055g | rej=0
+
+[3] Verifying final 6-box pallet in 3D Simscape Multibody @ 0.25 g...
+  Final 6-box @ 0.25g (270deg): max_tilt=0.003deg | max_slip=0.03mm | SURVIVED=1
+
+[4] Hero Split-Screen: diag_band Before vs After StackGuard Replan (315 deg, 0.23 g)...
+  BEFORE replan | 4-axis=0.2625g (SAFE?) | SOCP_cert=0.1907g | 3D Simscape max_tilt=  6.64deg, slip=  72.4mm (TOPPLED=1)
+  AFTER  replan | 4-axis=0.4000g         | SOCP_cert=0.3923g | 3D Simscape max_tilt=  0.00deg, slip=   0.0mm (SURVIVED=1)
+
+=== Track B Finished (completed) in 35.4 s ===

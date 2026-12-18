@@ -1,0 +1,5 @@
+method,budget,n_failures,fail_rate,n_distinct_families,min_fail_a_frac,n_sg_caught,n_duplicates,n_invalid
+Random_LHS,24,2,0.0833333333333333,2,0.901102722404317,2,0,0
+Physics_Rules,24,11,0.458333333333333,3,0.85,11,0,0
+Adaptive_BO,24,1,0.0416666666666667,1,0.842832917794749,1,1,0
+GenAI_Hybrid,24,14,0.583333333333333,6,0.82,14,6,0

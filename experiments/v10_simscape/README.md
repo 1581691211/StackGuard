@@ -91,5 +91,21 @@ Executed on **MATLAB R2026b Update 2** (`35.4 s` total) via [stackguard_gate_lp.
    - **Before Replan**: 4-axis heuristic = `0.2625 g` (false safe), StackGuard omnidirectional certificate = `0.1907 g` (rejects) → 3D Simscape **`max_tilt = 6.64°`, `slip = 72.4 mm` (`TOPPLED`)**.
    - **After StackGuard Replan** (heavy box placed on pallet base, two light boxes stacked above): StackGuard omnidirectional certificate jumps to **`0.3923 g` (`+105.7%`)** → 3D Simscape under the identical `315° @ 0.23 g` pulse: **`max_tilt = 0.00°`, `slip = 0.0 mm` (`SURVIVED`)**.
 
+## 7. Track C — Equal-Budget 3D Simscape False-Safe Failure Discovery (GenAI vs Baselines)
+
+Executed on **MATLAB R2026b Update 2** (`253.0 s` for 96 real 3D Simscape Multibody simulations) under pre-registered protocol [TRACKC_PROTOCOL.md](TRACKC_PROTOCOL.md) and frozen 12-hypothesis JSON [genai_3d_hypotheses.json](genai_3d_hypotheses.json) (`seed = 2026121802`). Every test is strictly inside the baseline nominal 4-axis safe threshold (`a_peak = a_frac × M4_nom`, `a_frac ∈ [0.65, 0.98]`), so every confirmed 3D Simscape collapse is a **true false-safe failure**. Archived artifacts: [trackc_log.txt](../../matlab/simscape/trackc_results/trackc_log.txt), [trackc_summary.csv](../../matlab/simscape/trackc_results/trackc_summary.csv), [trackc_runs.csv](../../matlab/simscape/trackc_results/trackc_runs.csv), [trackc_results.json](../../matlab/simscape/trackc_results/trackc_results.json), [fig_trackc_equal_budget.png](../../matlab/simscape/trackc_results/fig_trackc_equal_budget.png).
+
+| Method (`B = 24` 3D Sims) | False-Safe Failures | Distinct `(Layout, Mode)` Families (`/8`) | Deepest Breach `min(a / M4)` | StackGuard Robust Cert Caught | Near-Dup / Invalid |
+|---|---:|---:|---:|---:|---:|
+| `Random_LHS` | `2 / 24` (`8.3%`) | `2 / 8` | `0.901` | `2 / 2` (`100%`) | `0 / 0` |
+| `Adaptive_BO` (12 LHS + 12 mut) | `1 / 24` (`4.2%`) | `1 / 8` | `0.843` | `1 / 1` (`100%`) | `1 / 0` |
+| `Physics_Rules` (deterministic) | `11 / 24` (`45.8%`) | `3 / 8` | `0.850` | `11 / 11` (`100%`) | `0 / 0` |
+| **`GenAI_Hybrid` (12 frozen + 12 refine)** | **`14 / 24` (`58.3%`)** | **`6 / 8`** | **`0.820`** | **`14 / 14` (`100%`)** | `6 / 0` (`25.0% < 30%`) |
+
+- **Key verified findings**:
+  1. `GenAI_Hybrid` (pre-registered discrete-continuous semantic hypothesis families + local refinement) discovered **2× as many distinct `(layout, mode)` failure families (`6/8` vs `3/8`)** as the strongest deterministic physics baseline (`Physics_Rules`), found the **deepest false-safe breach (`0.820 × M4`, 18.0% below nominal 4-axis threshold)**, and uncovered **5-pulse ratchet 180° full capsizes** (`diag_band` and `bridge_1` at `179.94°` tilt) that single-pulse heuristics missed.
+  2. **100.0% Closed-Loop Prevention**: Across all **28** real 3D Simscape false-safe failures found by all 4 methods combined, **StackGuard's robust omnidirectional certificate (`min(disk_socp_lower_32(socp_worst), 0.80 · μ)`) caught `28 / 28` (`100.0%`)**.
+  3. **Honest limitations**: `GenAI_Hybrid` had `6 / 24` (`25.0%`) near-duplicate refinement evaluations (passing the pre-registered `< 30%` Muse kill gate, with `0` invalid proposals; adding an explicit tabu/dedup check in the refinement loop would prevent repeats). Results are on 4 synthetic rigid-box fixtures with 1 random seed (`2026121802`) and do not claim real industrial carton failure or general LLM superiority across unseen domains.
+
 *Note*: These are synthetic multi-body contact and kinematic simulation verifications with rigid-box assumptions; real physical carton crushing, industrial throughput, and full online V0.9 policy replacement are not claimed.
 

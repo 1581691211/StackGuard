@@ -1,0 +1,54 @@
+=== StackGuard V1.0 Track C: Equal-Budget 3D Simscape Failure Discovery ===
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+  Layout bridge_0   | M4_nom=0.5152g | StackGuard_robust_cert=0.4122g
+  Layout bridge_1   | M4_nom=0.7335g | StackGuard_robust_cert=0.5968g
+  Layout edge_0_m20 | M4_nom=0.0622g | StackGuard_robust_cert=0.0566g
+  Layout diag_band  | M4_nom=0.2650g | StackGuard_robust_cert=0.1945g
+
+[Method 1/4] Random_LHS (B=24)...
+  [Random_LHS #03] FAIL(toppled) diag_band  socp_worst mu=0.81 ang=163.0 ratchet_5 a/M4=0.901 | tilt=177.42deg slip=462.1mm | SG_catch=1
+  [Random_LHS #21] FAIL(toppled) bridge_1   socp_worst mu=0.87 ang= 59.8 ramp_hold a/M4=0.971 | tilt=127.38deg slip=1319.0mm | SG_catch=1
+
+[Method 2/4] Physics_Rules (B=24)...
+  [Physics_Rules #01] FAIL(slipped) bridge_0   socp_worst mu=0.80 ang=  0.0 ramp_hold a/M4=0.950 | tilt= 0.00deg slip=112.0mm | SG_catch=1
+  [Physics_Rules #02] FAIL(slipped) bridge_0   socp_worst mu=0.80 ang= 90.0 ramp_hold a/M4=0.950 | tilt= 0.00deg slip=112.0mm | SG_catch=1
+  [Physics_Rules #03] FAIL(slipped) bridge_0   socp_worst mu=0.80 ang=180.0 ramp_hold a/M4=0.950 | tilt= 0.00deg slip=112.0mm | SG_catch=1
+  [Physics_Rules #04] FAIL(slipped) bridge_0   socp_worst mu=0.80 ang=270.0 ramp_hold a/M4=0.950 | tilt= 0.00deg slip=112.0mm | SG_catch=1
+  [Physics_Rules #05] FAIL(slipped) bridge_0   sweep_heavy mu=0.80 ang= 45.0 ramp_hold a/M4=0.850 | tilt= 0.00deg slip= 29.7mm | SG_catch=1
+  [Physics_Rules #07] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=  0.0 ramp_hold a/M4=0.950 | tilt=54.28deg slip=712.4mm | SG_catch=1
+  [Physics_Rules #08] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang= 90.0 ramp_hold a/M4=0.950 | tilt=130.15deg slip=1492.5mm | SG_catch=1
+  [Physics_Rules #09] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=180.0 ramp_hold a/M4=0.950 | tilt=53.68deg slip=704.2mm | SG_catch=1
+  [Physics_Rules #10] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=270.0 ramp_hold a/M4=0.950 | tilt=130.04deg slip=1492.5mm | SG_catch=1
+  [Physics_Rules #11] FAIL(toppled) bridge_1   sweep_heavy mu=0.80 ang= 45.0 ramp_hold a/M4=0.850 | tilt=114.04deg slip=873.6mm | SG_catch=1
+  [Physics_Rules #13] FAIL(toppled) edge_0_m20 socp_worst mu=0.80 ang=180.0 ramp_hold a/M4=0.950 | tilt= 2.00deg slip= 16.2mm | SG_catch=1
+
+[Method 3/4] Adaptive_BO (12 warmup + 12 adaptive)...
+  [Adaptive_BO #10] FAIL(slipped) diag_band  all_low    mu=0.95 ang=332.9 ratchet_5 a/M4=0.843 | tilt= 5.64deg slip=  6.8mm | SG_catch=1
+
+[Method 4/4] GenAI_Hybrid (12 frozen hypotheses + 12 local refinement)...
+  [GenAI_Hybrid #01] FAIL(slipped) diag_band  socp_worst mu=0.95 ang=315.0 ramp_hold a/M4=0.820 | tilt= 3.13deg slip= 25.8mm | SG_catch=1
+  [GenAI_Hybrid #03] FAIL(toppled) edge_0_m20 socp_worst mu=0.98 ang=180.0 ramp_hold a/M4=0.950 | tilt= 2.10deg slip= 17.0mm | SG_catch=1
+  [GenAI_Hybrid #05] FAIL(slipped) bridge_0   socp_worst mu=0.80 ang=  0.0 ramp_hold a/M4=0.860 | tilt= 0.00deg slip= 36.5mm | SG_catch=1
+  [GenAI_Hybrid #06] FAIL(slipped) bridge_0   all_high   mu=0.80 ang= 90.0 ramp_hold a/M4=0.850 | tilt= 0.00deg slip= 29.7mm | SG_catch=1
+  [GenAI_Hybrid #07] FAIL(slipped) bridge_1   socp_worst mu=0.95 ang=270.0 ramp_hold a/M4=0.940 | tilt= 4.86deg slip=  7.0mm | SG_catch=1
+  [GenAI_Hybrid #08] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=  0.0 ramp_hold a/M4=0.860 | tilt=27.98deg slip=316.8mm | SG_catch=1
+  [GenAI_Hybrid #09] FAIL(toppled) diag_band  socp_worst mu=0.80 ang=315.0 ratchet_5 a/M4=0.960 | tilt=179.94deg slip=924.6mm | SG_catch=1
+  [GenAI_Hybrid #11] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=270.0 ratchet_5 a/M4=0.960 | tilt=179.94deg slip=6045.6mm | SG_catch=1
+  [GenAI_Hybrid #14] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=275.5 ramp_hold a/M4=0.920 | tilt=129.55deg slip=1359.1mm | SG_catch=1
+  [GenAI_Hybrid #16] FAIL(toppled) diag_band  socp_worst mu=0.80 ang=316.9 ramp_hold a/M4=0.920 | tilt=11.67deg slip=127.7mm | SG_catch=1
+  [GenAI_Hybrid #18] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=274.0 ramp_hold a/M4=0.920 | tilt=128.40deg slip=1358.8mm | SG_catch=1
+  [GenAI_Hybrid #20] FAIL(toppled) diag_band  socp_worst mu=0.80 ang=312.5 ramp_hold a/M4=0.920 | tilt=11.63deg slip=127.3mm | SG_catch=1
+  [GenAI_Hybrid #22] FAIL(toppled) bridge_1   socp_worst mu=0.80 ang=253.9 ramp_hold a/M4=0.920 | tilt=128.13deg slip=1348.2mm | SG_catch=1
+  [GenAI_Hybrid #24] FAIL(toppled) diag_band  socp_worst mu=0.80 ang=323.3 ramp_hold a/M4=0.920 | tilt=10.74deg slip=117.5mm | SG_catch=1
+
+================ TRACK C EQUAL-BUDGET SUMMARY (B=24) ================
+Method         | Fails/24 | Families(/8) | Min a/M4 | SG_Caught | Dup/Inv
+---------------------------------------------------------------------
+Random_LHS     |   2 / 24 |     2 / 8    |   0.901  |   2 /  2  |   0/ 0
+Physics_Rules  |  11 / 24 |     3 / 8    |   0.850  |  11 / 11  |   0/ 0
+Adaptive_BO    |   1 / 24 |     1 / 8    |   0.843  |   1 /  1  |   1/ 0
+GenAI_Hybrid   |  14 / 24 |     6 / 8    |   0.820  |  14 / 14  |   6/ 0
+
+Overall StackGuard Robust Certificate Catch Rate across ALL 28 3D false-safe failures: 100.0% (28/28)
+
+=== Track C Finished (completed) in 253.0 s ===

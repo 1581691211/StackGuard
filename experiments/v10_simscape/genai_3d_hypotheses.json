@@ -1,0 +1,141 @@
+{
+  "schema_version": "trackc_genai_hypotheses_1.0",
+  "frozen_before_execution": true,
+  "author_role": "GenAI_Semantic_Hypothesis_Generator",
+  "budget_seeds": 12,
+  "budget_refinement": 12,
+  "hypotheses": [
+    {
+      "id": "H01",
+      "family": "diagonal_narrow_band",
+      "layout": "diag_band",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.95,
+      "angle_deg": 315.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.82,
+      "rationale": "Two diagonal corner piers leave an elongated narrow support band along 45-225 deg; loading perpendicular at 315 deg triggers collapse well below the 4-axis nominal score."
+    },
+    {
+      "id": "H02",
+      "family": "diagonal_narrow_band_low_mu",
+      "layout": "diag_band",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 135.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.78,
+      "rationale": "Symmetric diagonal weak direction 135 deg coupled with -20% friction degradation tests deepest false-safe breach inside nominal 4-axis zone."
+    },
+    {
+      "id": "H03",
+      "family": "overhang_mass_corner",
+      "layout": "edge_0_m20",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.98,
+      "angle_deg": 180.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.95,
+      "rationale": "Worst mass corner shifts cumulative COM toward the +x overhang edge; -x pallet acceleration (180 deg) pushes top boxes off the overhang below nominal M4 even without friction loss."
+    },
+    {
+      "id": "H04",
+      "family": "overhang_asymmetric_oblique",
+      "layout": "edge_0_m20",
+      "mass_mode": "sweep_heavy",
+      "mu_scale": 0.82,
+      "angle_deg": 170.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.97,
+      "rationale": "Slightly oblique 170 deg overhang acceleration with heavy top box and degraded friction probes combined yaw-tipping near boundary."
+    },
+    {
+      "id": "H05",
+      "family": "bridge_friction_slip",
+      "layout": "bridge_0",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 0.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.86,
+      "rationale": "bridge_0 is friction-limited along the bridge span (0 deg); -20% humidity friction drop triggers pure 3D sliding below nominal M4."
+    },
+    {
+      "id": "H06",
+      "family": "bridge_cross_axis_topple",
+      "layout": "bridge_0",
+      "mass_mode": "all_high",
+      "mu_scale": 0.80,
+      "angle_deg": 90.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.85,
+      "rationale": "Cross-bridge loading (90 deg) under -20% friction triggers coupled pier unloading and toppling distinct from 0 deg pure slip."
+    },
+    {
+      "id": "H07",
+      "family": "anisotropic_bridge_mass_corner",
+      "layout": "bridge_1",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.95,
+      "angle_deg": 270.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.94,
+      "rationale": "bridge_1 worst mass corner drops 270 deg capacity from 0.7335 g (nominal) to 0.6516 g, causing failure below nominal M4 even at near-nominal friction."
+    },
+    {
+      "id": "H08",
+      "family": "anisotropic_bridge_low_mu_axial",
+      "layout": "bridge_1",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 0.0,
+      "wave_type": "ramp_hold",
+      "a_frac": 0.86,
+      "rationale": "Degrading bridge_1 friction by 20% drops mu from 0.746 to 0.597 g, shifting the failure mode along 0 deg from tipping to sliding below nominal M4."
+    },
+    {
+      "id": "H09",
+      "family": "diag_band_ratchet_multi_pulse",
+      "layout": "diag_band",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 315.0,
+      "wave_type": "ratchet_5",
+      "a_frac": 0.96,
+      "rationale": "Repeated 5-pulse diagonal start-stop excitation above the 315 deg uplift threshold tests cumulative progressive slip/rocking amplification."
+    },
+    {
+      "id": "H10",
+      "family": "bridge0_ratchet_progressive_slip",
+      "layout": "bridge_0",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 0.0,
+      "wave_type": "ratchet_5",
+      "a_frac": 0.96,
+      "rationale": "5 repeated horizontal braking pulses above degraded friction limit accumulate progressive slip even when a single 0.2s pulse stays small."
+    },
+    {
+      "id": "H11",
+      "family": "bridge1_ratchet_cross_axis",
+      "layout": "bridge_1",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.80,
+      "angle_deg": 270.0,
+      "wave_type": "ratchet_5",
+      "a_frac": 0.96,
+      "rationale": "Combined worst mass corner + degraded friction + 5 repeated cross-bridge pulses on bridge_1 probes non-smooth slip-rocking accumulation."
+    },
+    {
+      "id": "H12",
+      "family": "edge_overhang_ratchet",
+      "layout": "edge_0_m20",
+      "mass_mode": "socp_worst",
+      "mu_scale": 0.85,
+      "angle_deg": 180.0,
+      "wave_type": "ratchet_5",
+      "a_frac": 0.98,
+      "rationale": "5 repeated overhang-direction pulses slightly above worst-corner uplift tests whether multi-pulse rocking amplifies overhang collapse."
+    }
+  ]
+}

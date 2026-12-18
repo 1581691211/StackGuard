@@ -1,6 +1,7 @@
 # StackGuard: Certified Omnidirectional Stability, 3D Simscape Verification & Adaptive UR10e Palletizing
 
 [![MathWorks Global Student Challenge 2026](https://img.shields.io/badge/MathWorks_GSC_2026-Project_%23254-0076A8?style=for-the-badge)](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub)
+[![Watch Demo Video](https://img.shields.io/badge/YouTube-Watch_3%3A31_Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/8uGq6s2md90)
 [![MATLAB R2026b](https://img.shields.io/badge/MATLAB_%2F_Simscape-R2026b_Update_2-E16737?style=for-the-badge)](matlab/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)](LICENSE)
 [![Regression Suite](https://img.shields.io/badge/Regression_%26_Hygiene-3%2F3_PASS-2EA44F?style=for-the-badge)](tests/test_stackguard_regression.py)
@@ -10,11 +11,14 @@
 > *"StackGuard enables a palletizing workflow not only to pack variable boxes, but to identify hidden weak horizontal directions under a modeled load and reject risky placements before execution."*
 
 <p align="center">
-  <img src="docs/media/hook_0vs315_demo.gif" alt="StackGuard 0 deg vs 315 deg 3D Simscape Multibody Split-Screen Demo" width="88%">
+  <a href="https://youtu.be/8uGq6s2md90" title="Watch Full 3:31 StackGuard Demo on YouTube">
+    <img src="docs/media/hook_0vs315_demo.gif" alt="StackGuard 0 deg vs 315 deg 3D Simscape Multibody Split-Screen Demo" width="88%">
+  </a>
 </p>
 
 <p align="center">
-  <em>Archived 3D Simscape Multibody R2026b replay (0.23 g ramp-hold): 4-axis heuristics approve both directions (0.2625 g), yet 315° tilts 10.21° and slips 111.7 mm while 0° survives (0.04°). See the <a href="docs/VIDEO_SCRIPT_3MIN.md">3-Minute Video Storyboard</a> · <a href="coordination/codex_submission_audit.md">Independent Judge Audit &amp; Top-8 Q&amp;A</a> · <a href="docs/RESEARCH_LOG.md">Historical Dev Log (V0.4–V0.9)</a>.</em>
+  <strong><a href="https://youtu.be/8uGq6s2md90">▶ Watch Full 3:31 Competition Video on YouTube (1080p)</a></strong><br>
+  <em>Archived 3D Simscape Multibody R2026b replay (0.23 g ramp-hold): 4-axis heuristics approve both directions (0.2625 g), yet 315° tilts 10.21° and slips 111.7 mm while 0° survives (0.04°). See the <a href="docs/VIDEO_SCRIPT_3MIN.md">Video Storyboard</a> · <a href="coordination/codex_submission_audit.md">Independent Judge Audit &amp; Top-8 Q&amp;A</a> · <a href="docs/RESEARCH_LOG.md">Historical Dev Log (V0.4–V0.9)</a>.</em>
 </p>
 
 ---

@@ -1,6 +1,7 @@
 # StackGuard — 3-Minute Competition Video Storyboard & Recording Guide
 
 **Competition**: MathWorks Global Student Challenge 2026 (`#GlobalStudentChallenge2026`)
+**Published Video (1080p, 3:31)**: https://youtu.be/8uGq6s2md90
 **Project**: `#254 — Adaptive Palletizing with Simulation Optimization`
 **Target Duration**: `3:00` (`180 s`; official guidance 3–5 min, hard cutoff >6 min)
 **Rubric Alignment**: Depth (20) · GenAI (20) · Utility (15) · Originality (15) · Code/Docs (15) · Video (15)

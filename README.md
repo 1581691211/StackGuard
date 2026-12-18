@@ -1,3 +1,7 @@
+# Current research status
+
+V0.9 is the active baseline. The previous V1.0 correlated pilot is superseded at the user's request and must be redesigned. Its files and results remain only for historical audit. See [HANDOFF.md](HANDOFF.md) and [AGENTS.md](AGENTS.md) for local desktop collaboration.
+
 # StackGuard v0.7.1 | Preserving room for future boxes
 
 This is a second policy, not a replacement. Run python3 stress.py for frozen V0.7 and python3 reserve.py for validation. Both print JSON lines (7 processes). Run stress_summary.py and compare071.py to summarize the archived logs. Contract and manifest pairs: stress.json / stress07, reserve.json / test071. Local audit revisions differ from GitHub snapshots.
@@ -54,6 +58,6 @@ Run `python3 pilot09.py > pilot09.jsonl` then `python3 report09.py`.
 Seed 90254, 96 IID synthetic orders (includes the initial 32 pilot orders), 672 boxes. Columns are Reserve, uniform, empirical. Forecasts sample 36 hypothetical next shapes including height using shared random quantiles, from 18 equiprobable types or frequencies in seed 25408. At Reserve's landing height maximize hypothetical next geometric fit, preferring Reserve on ties. Current placements require rest equilibrium. This can override Reserve's room and stability preferences. No future mass or actual suffix used.
 Boxes 472/485/485, completions 33/36/36, mean eight-direction capacity on shortest shared order prefixes 0.35073/0.34378/0.34378 g. Exploratory single seed. No evidence here for learned sequence prediction. Test a capacity floor and correlated orders separately before model training.
 
-## V1.0 correlated pilot
+## Archived V1.0 correlated pilot (superseded, not accepted)
 Run python3 correlated.py > correlated.jsonl then python3 report10.py.
 96 train and 96 test orders (1001/1002). Copy previous footprint with probability .65, otherwise redraw uniformly. Reserve, unconditional history, conditional history by current footprint, and conditional with local four-direction score veto. Boxes 503/507/509/509, completions 42/43/44/44. The veto does not guarantee improved eight-direction shared-prefix capacity. Single synthetic seed, no industrial claim.

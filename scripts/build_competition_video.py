@@ -635,10 +635,47 @@ def make_hero_split_bg(out_png: Path):
     im.save(out_png)
 
 
+def load_custom_voice_dir(voice_dir: Path, audio_dir: Path):
+    """Normalize user-recorded 6 segment audio files (.m4a/.mp3/.wav/.aac/.flac) into 48kHz broadcast WAVs."""
+    durations = {}
+    exts = (".wav", ".m4a", ".mp3", ".aac", ".flac", ".ogg")
+    for seg in SEGMENTS:
+        sid = seg["id"]
+        found = None
+        for ext in exts:
+            cand = voice_dir / f"{sid}{ext}"
+            if cand.exists():
+                found = cand
+                break
+        if found is None:
+            # Also allow shorthand prefix like 1.m4a / seg1.m4a
+            num = sid.split("_")[0].replace("seg", "")
+            for pat in (f"seg{num}", num):
+                for ext in exts:
+                    cand = voice_dir / f"{pat}{ext}"
+                    if cand.exists():
+                        found = cand
+                        break
+                if found:
+                    break
+        if found is None:
+            raise FileNotFoundError(f"Missing recorded voice file for {sid} in {voice_dir}")
+        wav = audio_dir / f"{sid}.wav"
+        subprocess.run(
+            [FFMPEG, "-y", "-i", str(found),
+             "-af", "highpass=f=80,afftdn=nf=-25,loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=0.50",
+             "-ar", "48000", "-ac", "2", str(wav)],
+            check=True, capture_output=True,
+        )
+        durations[sid] = ffprobe_duration(wav)
+    return durations
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tts-only", action="store_true", help="Only generate neural English TTS and report durations.")
     ap.add_argument("--reuse-tts", action="store_true", help="Reuse existing WAV voiceovers in build_work/audio.")
+    ap.add_argument("--voice-dir", type=Path, default=None, help="Directory with human-recorded seg1..seg6 audio files.")
     ap.add_argument("--assets-zip", type=Path, default=None, help="Path to stackguard_video_assets.zip from MATLAB Online.")
     ap.add_argument("--out-mp4", type=Path, default=VID_DIR / "StackGuard_GSC2026_3min.mp4")
     args = ap.parse_args()
@@ -650,7 +687,9 @@ def main():
     for d in (work_dir, audio_dir, slides_dir, assets_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    if args.reuse_tts and all((audio_dir / f"{s['id']}.wav").exists() for s in SEGMENTS):
+    if args.voice_dir is not None:
+        durations = load_custom_voice_dir(args.voice_dir, audio_dir)
+    elif args.reuse_tts and all((audio_dir / f"{s['id']}.wav").exists() for s in SEGMENTS):
         durations = {s["id"]: ffprobe_duration(audio_dir / f"{s['id']}.wav") for s in SEGMENTS}
     else:
         durations = asyncio.run(gen_tts_all(audio_dir))
@@ -728,16 +767,16 @@ def main():
         subprocess.run([FFMPEG, "-y", "-i", str(audio_dir / "seg5_trackb.wav"), "-ss", f"{t_split:.3f}", str(w5b)], check=True, capture_output=True)
         m5a = work_dir / "seg5a_ur10e.mp4"; m5b = work_dir / "seg5b_hero.mp4"
         fc5a = (
-            "[1:v]setpts=1.50*PTS,scale=1232:700:force_original_aspect_ratio=decrease,"
-            "pad=1232:700:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=4[vU];"
+            "[1:v]setpts=1.80*PTS,scale=1232:700:force_original_aspect_ratio=decrease,"
+            "pad=1232:700:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=15[vU];"
             "[0:v][vU]overlay=88:204[vout]"
         )
         caps5a = [(0.0, 0.58, SEGMENTS[4]["captions"][0][2]), (0.58, 1.0, SEGMENTS[4]["captions"][1][2])]
         build_video_overlay_segment(s5_ur_bg, [ur_avi], fc5a, caps5a, w5a, m5a, work_dir, loop_inputs=False)
 
         fc5b = (
-            "[1:v]setpts=1.55*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=10[vB];"
-            "[2:v]setpts=1.55*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=10[vA];"
+            "[1:v]setpts=1.65*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=20[vB];"
+            "[2:v]setpts=1.65*PTS,scale=830:540:force_original_aspect_ratio=decrease,pad=830:540:(ow-iw)/2:(oh-ih)/2:color=white,tpad=stop_mode=clone:stop_duration=20[vA];"
             "[0:v][vB]overlay=88:254[t1];[t1][vA]overlay=1002:254[vout]"
         )
         caps5b = [(0.0, 0.52, SEGMENTS[4]["captions"][2][2]), (0.52, 1.0, SEGMENTS[4]["captions"][3][2])]

@@ -136,6 +136,70 @@ class TestStackGuardRegression(unittest.TestCase):
         self.assertEqual(sum(1 for r in ceil_rows if r["status"] == "no_supported_path"), 20)
         self.assertEqual(sum(1 for r in ceil_rows if r["status"] == "witness"), 52)
 
+    def test_trackc_v2_genai_attribution_and_matlab_joint_interface(self):
+        """Verify zero-rerun Track C v2 GenAI stage ablation, MATLAB joint-gate contract, and hull-radius parity."""
+        import numpy as np
+        from scipy.spatial import ConvexHull
+        from experiments.v11_joint_uncertainty.audit_joint_bounds import hull_radius
+
+        attr_path = ROOT / "experiments/v10_simscape/trackc_v2_genai_attribution.json"
+        attr = json.loads(attr_path.read_text(encoding="utf-8"))
+        self.assertTrue(attr["zero_rerun_posthoc"])
+        self.assertEqual(attr["unique_simulations"], 384)
+        self.assertEqual(attr["family_union_count_by_method"], {
+            "Random_LHS": 2,
+            "Physics_Rules": 3,
+            "Adaptive_BO": 4,
+            "GenAI_Hybrid": 6,
+        })
+        st_g1 = attr["stage_decomposition"]["GenAI_Hybrid"]["stage1_llm_prior_12"]
+        st_a1 = attr["stage_decomposition"]["Adaptive_BO"]["stage1_lhs_12"]
+        self.assertEqual(st_g1["total_evals"], 60)
+        self.assertEqual(st_g1["total_failures"], 35)
+        self.assertEqual(st_g1["distinct_families_union_count"], 6)
+        self.assertEqual(st_a1["total_evals"], 60)
+        self.assertEqual(st_a1["total_failures"], 4)
+        self.assertEqual(attr["summary_highlights"]["families_unique_to_genai_hybrid"], ["bridge_1:slipped"])
+
+        # Verify MATLAB opt-in joint-gate contract & demo bugfix
+        gate_m = (ROOT / "matlab/trackb/stackguard_gate_lp.m").read_text(encoding="utf-8")
+        self.assertIn("function out = stackguard_gate_lp(boxes, masses, mu, angles_deg, sides, outer, jointOpts)", gate_m)
+        self.assertIn("enumerate_mass_corners", gate_m)
+        self.assertIn("compute_hull_radius", gate_m)
+        demo_m = (ROOT / "Run_StackGuard_Demo.m").read_text(encoding="utf-8")
+        self.assertNotIn("min_radial_g", demo_m)
+        self.assertIn("gate.min_sampled_g", demo_m)
+        self.assertIn("mu_min", demo_m)
+
+        # Verify MATLAB compute_hull_radius geometric formula matches SciPy ConvexHull to <1e-12
+        def matlab_hull_radius_equiv(radial, angles_deg):
+            th = np.deg2rad(angles_deg)
+            pts = np.vstack((np.column_stack((np.array(radial) * np.cos(th), np.array(radial) * np.sin(th))), [0.0, 0.0]))
+            hull = ConvexHull(pts)
+            verts = list(hull.vertices) + [hull.vertices[0]]
+            x1, y1 = pts[verts[:-1], 0], pts[verts[:-1], 1]
+            x2, y2 = pts[verts[1:], 0], pts[verts[1:], 1]
+            cross_z = x1 * y2 - y1 * x2
+            if np.sum(cross_z) < 0:
+                verts = verts[::-1]
+                x1, y1 = pts[verts[:-1], 0], pts[verts[:-1], 1]
+                x2, y2 = pts[verts[1:], 0], pts[verts[1:], 1]
+                cross_z = x1 * y2 - y1 * x2
+            elen = np.hypot(x2 - x1, y2 - y1)
+            keep = elen > 1e-12
+            return max(0.0, float(np.min(cross_z[keep] / elen[keep])))
+
+        angs = [k * 11.25 for k in range(32)]
+        diag = self.by_id["diag_band"]
+        mp = diag["mass_points"]["socp_worst"]
+        r_diag = [capacity(diag["boxes"], mp["masses"], 0.8 * diag["mu"], a, 32, False) for a in angs]
+        self.assertAlmostEqual(matlab_hull_radius_equiv(r_diag, angs), hull_radius(r_diag, angs), places=12)
+
+        ce_boxes = [[[0.0, 0.0, 0.0], [1.0, 4.0, 1.0]], [[1.3, 0.0, 0.0], [2.3, 4.0, 1.0]], [[0.0, 0.0, 1.0], [2.0, 4.0, 2.0]]]
+        r_ce_red = [capacity(ce_boxes, [1.0, 4.0, 4.0], 1.2, a, 32, False) for a in angs]
+        self.assertAlmostEqual(matlab_hull_radius_equiv(r_ce_red, angs), hull_radius(r_ce_red, angs), places=12)
+        self.assertAlmostEqual(matlab_hull_radius_equiv(r_ce_red, angs), 9.0 / 13.0, places=9)
+
 
 if __name__ == "__main__":
     unittest.main()

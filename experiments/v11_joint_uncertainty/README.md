@@ -77,4 +77,4 @@ python experiments/v11_joint_uncertainty/exact_counterexample.py
 python experiments/v11_joint_uncertainty/rethreshold_archive.py > experiments/v11_joint_uncertainty/rethreshold.json
 ```
 
-A later MATLAB implementation should use μ_min when assembling the contact matrix, enumerate or provably prune mass corners, then construct the common disk bound. No MATLAB solver run or new deployment claim is made here. The offline audit is exploratory and does not change the accepted V0.9 baseline or V1.0 candidate.
+**Opt-in MATLAB interface (`v1.1.1`)**: [`matlab/trackb/stackguard_gate_lp.m`](../../matlab/trackb/stackguard_gate_lp.m) now provides an optional, default-off 7th argument `jointOpts` (`mu_min`/`mu_scale`, `mass_intervals`/`mass_rel_bound`) that builds the contact wrench matrix once at `μ_min`, enumerates mass-box vertices, checks rest feasibility at every vertex, and computes the exact 2D convex-hull inradius matching `audit_joint_bounds.py` (demonstrated in [`Run_StackGuard_Demo.m`](../../Run_StackGuard_Demo.m) §3). All archived Simscape logs, default nominal MATLAB gate calls, the V0.9 baseline, and the V1.0 online candidate remain unchanged.

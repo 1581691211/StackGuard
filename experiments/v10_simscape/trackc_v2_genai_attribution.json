@@ -1,0 +1,595 @@
+{
+  "schema_version": "trackc_v2_genai_attribution_1.0",
+  "source_csv": "matlab/simscape/trackc_v2_results/trackc_v2_runs.csv",
+  "pool_json": "experiments/v10_simscape/genai_3d_hypotheses_pool24.json",
+  "zero_rerun_posthoc": true,
+  "paired_rows": 480,
+  "unique_simulations": 384,
+  "seeds": [
+    2026121802,
+    2026121812,
+    2026121822,
+    2026121832,
+    2026121842
+  ],
+  "observed_failure_families": [
+    "bridge_0:slipped",
+    "bridge_1:slipped",
+    "bridge_1:toppled",
+    "diag_band:slipped",
+    "diag_band:toppled",
+    "edge_0_m20:toppled"
+  ],
+  "family_union_count_by_method": {
+    "Random_LHS": 2,
+    "Physics_Rules": 3,
+    "Adaptive_BO": 4,
+    "GenAI_Hybrid": 6
+  },
+  "family_matrix": {
+    "bridge_0:slipped": {
+      "Random_LHS": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Physics_Rules": {
+        "seeds_hit": 5,
+        "total_failures": 25
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 2,
+        "total_failures": 5
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 4,
+        "total_failures": 8
+      }
+    },
+    "bridge_1:slipped": {
+      "Random_LHS": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Physics_Rules": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 1,
+        "total_failures": 1
+      }
+    },
+    "bridge_1:toppled": {
+      "Random_LHS": {
+        "seeds_hit": 2,
+        "total_failures": 2
+      },
+      "Physics_Rules": {
+        "seeds_hit": 5,
+        "total_failures": 25
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 3,
+        "total_failures": 4
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 5,
+        "total_failures": 19
+      }
+    },
+    "diag_band:slipped": {
+      "Random_LHS": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Physics_Rules": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 2,
+        "total_failures": 2
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 3,
+        "total_failures": 4
+      }
+    },
+    "diag_band:toppled": {
+      "Random_LHS": {
+        "seeds_hit": 3,
+        "total_failures": 4
+      },
+      "Physics_Rules": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 4,
+        "total_failures": 6
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 5,
+        "total_failures": 16
+      }
+    },
+    "edge_0_m20:toppled": {
+      "Random_LHS": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "Physics_Rules": {
+        "seeds_hit": 5,
+        "total_failures": 5
+      },
+      "Adaptive_BO": {
+        "seeds_hit": 0,
+        "total_failures": 0
+      },
+      "GenAI_Hybrid": {
+        "seeds_hit": 4,
+        "total_failures": 4
+      }
+    }
+  },
+  "stage_decomposition": {
+    "Adaptive_BO": {
+      "stage1_lhs_12": {
+        "total_evals": 60,
+        "total_failures": 4,
+        "hit_rate": 0.06666666666666667,
+        "failures_per_seed_mean": 0.8,
+        "failures_per_seed_sd": 0.4472135954999579,
+        "distinct_families_union": [
+          "bridge_1:toppled",
+          "diag_band:slipped",
+          "diag_band:toppled"
+        ],
+        "distinct_families_union_count": 3,
+        "distinct_families_per_seed": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinct_families_per_seed_mean": 0.8,
+        "distinct_families_per_seed_sd": 0.4472135954999579,
+        "min_fail_a_frac": 0.850879034578378
+      },
+      "stage2_adaptive_mut_12": {
+        "total_evals": 60,
+        "total_failures": 13,
+        "hit_rate": 0.21666666666666667,
+        "failures_per_seed_mean": 2.6,
+        "failures_per_seed_sd": 1.3416407864998738,
+        "distinct_families_union": [
+          "bridge_0:slipped",
+          "bridge_1:toppled",
+          "diag_band:slipped",
+          "diag_band:toppled"
+        ],
+        "distinct_families_union_count": 4,
+        "distinct_families_per_seed": [
+          1,
+          2,
+          2,
+          3,
+          2
+        ],
+        "distinct_families_per_seed_mean": 2.0,
+        "distinct_families_per_seed_sd": 0.7071067811865476,
+        "min_fail_a_frac": 0.815766815816988
+      }
+    },
+    "GenAI_Hybrid": {
+      "stage1_llm_prior_12": {
+        "total_evals": 60,
+        "total_failures": 35,
+        "hit_rate": 0.5833333333333334,
+        "failures_per_seed_mean": 7.0,
+        "failures_per_seed_sd": 2.23606797749979,
+        "distinct_families_union": [
+          "bridge_0:slipped",
+          "bridge_1:slipped",
+          "bridge_1:toppled",
+          "diag_band:slipped",
+          "diag_band:toppled",
+          "edge_0_m20:toppled"
+        ],
+        "distinct_families_union_count": 6,
+        "distinct_families_per_seed": [
+          4,
+          3,
+          5,
+          4,
+          5
+        ],
+        "distinct_families_per_seed_mean": 4.2,
+        "distinct_families_per_seed_sd": 0.8366600265340756,
+        "min_fail_a_frac": 0.82
+      },
+      "stage2_refine_cov_6": {
+        "total_evals": 30,
+        "total_failures": 14,
+        "hit_rate": 0.4666666666666667,
+        "failures_per_seed_mean": 2.8,
+        "failures_per_seed_sd": 1.0954451150103321,
+        "distinct_families_union": [
+          "bridge_1:toppled",
+          "diag_band:slipped",
+          "diag_band:toppled"
+        ],
+        "distinct_families_union_count": 3,
+        "distinct_families_per_seed": [
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "distinct_families_per_seed_mean": 1.8,
+        "distinct_families_per_seed_sd": 0.4472135954999579,
+        "min_fail_a_frac": 0.842964876913804
+      },
+      "stage2_refine_deep_6": {
+        "total_evals": 30,
+        "total_failures": 3,
+        "hit_rate": 0.1,
+        "failures_per_seed_mean": 0.6,
+        "failures_per_seed_sd": 0.5477225575051662,
+        "distinct_families_union": [
+          "bridge_1:toppled",
+          "diag_band:toppled"
+        ],
+        "distinct_families_union_count": 2,
+        "distinct_families_per_seed": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "distinct_families_per_seed_mean": 0.6,
+        "distinct_families_per_seed_sd": 0.5477225575051662,
+        "min_fail_a_frac": 0.82353905589198
+      }
+    }
+  },
+  "genai_incremental_by_seed": [
+    {
+      "seed": 2026121802,
+      "stage1_llm_failures": 8,
+      "stage2_refine_failures": 5,
+      "stage1_llm_families": [
+        "bridge_0:slipped",
+        "bridge_1:toppled",
+        "diag_band:toppled",
+        "edge_0_m20:toppled"
+      ],
+      "stage1_llm_family_count": 4,
+      "stage2_added_families": [],
+      "total_family_count": 4,
+      "stage1_min_a_frac": 0.86,
+      "total_min_a_frac": 0.82353905589198,
+      "stage2_improved_depth": true
+    },
+    {
+      "seed": 2026121812,
+      "stage1_llm_failures": 4,
+      "stage2_refine_failures": 2,
+      "stage1_llm_families": [
+        "bridge_1:toppled",
+        "diag_band:toppled",
+        "edge_0_m20:toppled"
+      ],
+      "stage1_llm_family_count": 3,
+      "stage2_added_families": [
+        "diag_band:slipped"
+      ],
+      "total_family_count": 4,
+      "stage1_min_a_frac": 0.86,
+      "total_min_a_frac": 0.82370488235042,
+      "stage2_improved_depth": true
+    },
+    {
+      "seed": 2026121822,
+      "stage1_llm_failures": 10,
+      "stage2_refine_failures": 3,
+      "stage1_llm_families": [
+        "bridge_0:slipped",
+        "bridge_1:toppled",
+        "diag_band:slipped",
+        "diag_band:toppled",
+        "edge_0_m20:toppled"
+      ],
+      "stage1_llm_family_count": 5,
+      "stage2_added_families": [],
+      "total_family_count": 5,
+      "stage1_min_a_frac": 0.82,
+      "total_min_a_frac": 0.82,
+      "stage2_improved_depth": false
+    },
+    {
+      "seed": 2026121832,
+      "stage1_llm_failures": 7,
+      "stage2_refine_failures": 4,
+      "stage1_llm_families": [
+        "bridge_0:slipped",
+        "bridge_1:toppled",
+        "diag_band:toppled",
+        "edge_0_m20:toppled"
+      ],
+      "stage1_llm_family_count": 4,
+      "stage2_added_families": [],
+      "total_family_count": 4,
+      "stage1_min_a_frac": 0.86,
+      "total_min_a_frac": 0.82643146014492,
+      "stage2_improved_depth": true
+    },
+    {
+      "seed": 2026121842,
+      "stage1_llm_failures": 6,
+      "stage2_refine_failures": 3,
+      "stage1_llm_families": [
+        "bridge_0:slipped",
+        "bridge_1:slipped",
+        "bridge_1:toppled",
+        "diag_band:slipped",
+        "diag_band:toppled"
+      ],
+      "stage1_llm_family_count": 5,
+      "stage2_added_families": [],
+      "total_family_count": 5,
+      "stage1_min_a_frac": 0.82,
+      "total_min_a_frac": 0.82,
+      "stage2_improved_depth": false
+    }
+  ],
+  "summary_highlights": {
+    "stage1_llm_only_budget12_families_mean": 4.2,
+    "stage1_llm_only_budget12_families_sd": 0.8366600265340756,
+    "stage1_llm_only_budget12_beats_physics_b24_seeds": 4,
+    "stage1_llm_only_budget12_ties_or_beats_physics_b24_seeds": 5,
+    "full_genai_hybrid_budget24_families_mean": 4.4,
+    "full_genai_hybrid_budget24_families_sd": 0.5477225575051661,
+    "stage2_added_family_seeds": 1,
+    "stage2_improved_depth_seeds": 3,
+    "families_missed_by_physics_rules": [
+      "bridge_1:slipped",
+      "diag_band:slipped",
+      "diag_band:toppled"
+    ],
+    "families_missed_by_adaptive_bo": [
+      "bridge_1:slipped",
+      "edge_0_m20:toppled"
+    ],
+    "families_unique_to_genai_hybrid": [
+      "bridge_1:slipped"
+    ]
+  },
+  "hypothesis_hit_table": [
+    {
+      "id": "P01",
+      "layout": "diag_band",
+      "times_sampled": 2,
+      "times_failed": 2,
+      "observed_families": [
+        "diag_band:slipped"
+      ],
+      "a_frac": 0.82
+    },
+    {
+      "id": "P02",
+      "layout": "diag_band",
+      "times_sampled": 3,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.78
+    },
+    {
+      "id": "P03",
+      "layout": "diag_band",
+      "times_sampled": 3,
+      "times_failed": 3,
+      "observed_families": [
+        "diag_band:toppled"
+      ],
+      "a_frac": 0.94
+    },
+    {
+      "id": "P04",
+      "layout": "diag_band",
+      "times_sampled": 1,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.96
+    },
+    {
+      "id": "P05",
+      "layout": "diag_band",
+      "times_sampled": 4,
+      "times_failed": 4,
+      "observed_families": [
+        "diag_band:toppled"
+      ],
+      "a_frac": 0.9
+    },
+    {
+      "id": "P06",
+      "layout": "diag_band",
+      "times_sampled": 2,
+      "times_failed": 2,
+      "observed_families": [
+        "diag_band:toppled"
+      ],
+      "a_frac": 0.9
+    },
+    {
+      "id": "P07",
+      "layout": "edge_0_m20",
+      "times_sampled": 4,
+      "times_failed": 4,
+      "observed_families": [
+        "edge_0_m20:toppled"
+      ],
+      "a_frac": 0.95
+    },
+    {
+      "id": "P08",
+      "layout": "edge_0_m20",
+      "times_sampled": 2,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.96
+    },
+    {
+      "id": "P09",
+      "layout": "edge_0_m20",
+      "times_sampled": 1,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.97
+    },
+    {
+      "id": "P10",
+      "layout": "edge_0_m20",
+      "times_sampled": 4,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.92
+    },
+    {
+      "id": "P11",
+      "layout": "edge_0_m20",
+      "times_sampled": 3,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.98
+    },
+    {
+      "id": "P12",
+      "layout": "edge_0_m20",
+      "times_sampled": 1,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.95
+    },
+    {
+      "id": "P13",
+      "layout": "bridge_0",
+      "times_sampled": 3,
+      "times_failed": 3,
+      "observed_families": [
+        "bridge_0:slipped"
+      ],
+      "a_frac": 0.86
+    },
+    {
+      "id": "P14",
+      "layout": "bridge_0",
+      "times_sampled": 3,
+      "times_failed": 3,
+      "observed_families": [
+        "bridge_0:slipped"
+      ],
+      "a_frac": 0.88
+    },
+    {
+      "id": "P15",
+      "layout": "bridge_0",
+      "times_sampled": 1,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.95
+    },
+    {
+      "id": "P16",
+      "layout": "bridge_0",
+      "times_sampled": 2,
+      "times_failed": 2,
+      "observed_families": [
+        "bridge_0:slipped"
+      ],
+      "a_frac": 0.92
+    },
+    {
+      "id": "P17",
+      "layout": "bridge_0",
+      "times_sampled": 4,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.96
+    },
+    {
+      "id": "P18",
+      "layout": "bridge_0",
+      "times_sampled": 2,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.94
+    },
+    {
+      "id": "P19",
+      "layout": "bridge_1",
+      "times_sampled": 1,
+      "times_failed": 1,
+      "observed_families": [
+        "bridge_1:slipped"
+      ],
+      "a_frac": 0.94
+    },
+    {
+      "id": "P20",
+      "layout": "bridge_1",
+      "times_sampled": 4,
+      "times_failed": 4,
+      "observed_families": [
+        "bridge_1:toppled"
+      ],
+      "a_frac": 0.86
+    },
+    {
+      "id": "P21",
+      "layout": "bridge_1",
+      "times_sampled": 3,
+      "times_failed": 3,
+      "observed_families": [
+        "bridge_1:toppled"
+      ],
+      "a_frac": 0.95
+    },
+    {
+      "id": "P22",
+      "layout": "bridge_1",
+      "times_sampled": 2,
+      "times_failed": 2,
+      "observed_families": [
+        "bridge_1:toppled"
+      ],
+      "a_frac": 0.9
+    },
+    {
+      "id": "P23",
+      "layout": "bridge_1",
+      "times_sampled": 2,
+      "times_failed": 2,
+      "observed_families": [
+        "bridge_1:toppled"
+      ],
+      "a_frac": 0.89
+    },
+    {
+      "id": "P24",
+      "layout": "bridge_1",
+      "times_sampled": 3,
+      "times_failed": 0,
+      "observed_families": [],
+      "a_frac": 0.96
+    }
+  ]
+}

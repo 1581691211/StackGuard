@@ -166,11 +166,37 @@ Every candidate across all 4 methods lies strictly inside the nominal `all_low` 
 
 ## 4. Generative AI Transparency & Verification Statement
 
-In full compliance with the official [MathWorks Generative AI Guidelines](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/wiki/Generative-AI-Guidelines):
+StackGuard uses generative AI to improve engineering decisions, particularly which transport-load scenarios should be simulated to expose weak pallet layouts. The deterministic MATLAB and Simscape models evaluate every proposed case. Our workflow follows the [Challenge judging guidance](https://www.mathworks.com/academia/students/competitions/student-challenge/global-student-challenge.html) and [MathWorks Generative AI Guidelines](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/wiki/Generative-AI-Guidelines).
 
-- **Explicit AI Role (Not a Black Box)**: Generative AI was used in two transparent, auditable roles: (1) generating frozen, physically motivated stress-test hypotheses with explicit causal rationales ([genai_3d_hypotheses_pool24.json](experiments/v10_simscape/genai_3d_hypotheses_pool24.json)) that are evaluated and scored strictly by our deterministic MATLAB/Simscape R2026b backend under an equal simulation budget (`Track C v2`), and (2) adversarial multi-agent code, math, and numeric-consistency reviews ([DeepSeek](coordination/deepseek_simscape_review.md), [Muse](coordination/muse_simscape_review.md), [Claude Opus 5.5](coordination/claude_global_audit.md), [Codex Audit](coordination/codex_submission_audit.md)).
-- **Independent Verification & Zero Fabrication**: Every single reported metric, figure, `.slx` model, and statistical test was executed natively in MATLAB Online R2026b Update 2 or local Python (`numpy`/`scipy`/`CVXPY`) with preserved random seeds, raw JSON/CSV logs, and automated regression checks ([test_stackguard_regression.py](tests/test_stackguard_regression.py)). All pre-registered misses (`E6 = 1.240 < 1.25`), protocol deviations (`E2`), null results (`GenAI_Hybrid` raw failure rate vs `Physics_Rules`), and conservative false-rejection rates (`193/298`) are preserved verbatim.
-- **Full Author Accountability**: All mathematical proofs, MATLAB/Simulink architectures, boundary assumptions, and final engineering decisions were reviewed, tested, and verified by the student author.
+### 4.1 From AI hypothesis to measurable engineering evidence
+
+1. **Propose.** The [frozen 24-hypothesis pool](experiments/v10_simscape/genai_3d_hypotheses_pool24.json) records candidate layouts, mass modes, friction factors, acceleration directions, waveforms, amplitudes and physical rationales. For example, P01 probes the 315° weakness of `diag_band` at 0.82 times its nominal four-axis capacity; P03 adds repeated diagonal pulses to probe cumulative rocking.
+2. **Constrain and simulate.** [Track C v2](experiments/v10_simscape/TRACKC_V2_PROTOCOL.md) samples 12 frozen hypotheses per seed and allocates 12 additional evaluations for local refinement, with the same deduplication filter as adaptive search. Each of the four methods has a 24-simulation budget per seed. Five pre-registered seeds and reuse of the deterministic physics baseline yield 384 unique Simscape runs. The [MATLAB runner](matlab/simscape/run_trackc_stress3d_v2.m) constrains the candidate space and records slip, tilt, failure labels and stability-gate decisions.
+3. **Evaluate and refine.** Use simulated failure observations and the conservative omnidirectional gate to identify risky loading conditions and guide further layout checks; see the separate UR10e replan demonstration in §3.2. The hypothesis pool is an offline, frozen input. No live LLM call is required to reproduce the benchmark or run the placement gate.
+
+| Equal-budget stress testing (5 seeds, mean per seed) | Random LHS | Adaptive search | Physics rules | GenAI hybrid |
+|---|---:|---:|---:|---:|
+| Distinct failure families (layout and failure mode, max 8) | 1.00 | 2.20 | 3.00 | **4.40** |
+| Simulated failures (out of 24) | 1.20 | 3.40 | 11.00 | 10.40 |
+| Lowest failure amplitude, fraction of nominal four-axis capacity | 0.869 | 0.873 | 0.850 | **0.823** |
+
+The hybrid found more distinct families than physics rules in all five seeds (one-sided exact paired test `p = 0.03125`, two-sided `p = 0.0625`). These results support broader failure discovery and deeper probing relative to the physics rules. Raw failure-count superiority was not established (`p_two-sided = 0.875`). Across all methods, the robust gate rejected 86/86 simulated failures and 193/298 non-failing cases. These are model-specific results with a small number of seeds and a conservative rejection trade-off, not industrial safety evidence or a comparison of entire AI-system computational cost.
+
+**Reproduction evidence:** [raw simulation CSV](matlab/simscape/trackc_v2_results/trackc_v2_runs.csv), [per-seed summary](matlab/simscape/trackc_v2_results/trackc_v2_seed_summary.csv), [statistics JSON](matlab/simscape/trackc_v2_results/trackc_v2_stats.json).
+
+### 4.2 Documented AI assistance during development
+
+| Tool | Recorded contribution and evidence |
+|---|---|
+| ChatGPT / Codex | Assisted derivation, prototype implementation, counterexamples, test design and numerical/documentation review. See [research log](docs/RESEARCH_LOG.md) and [submission audit](coordination/codex_submission_audit.md). |
+| Gemini via Antigravity | Literature reconnaissance, V1.0 redesign and experimental controls. See [review](coordination/gemini_review.md); distinguish abstract-level findings from full-text verification. |
+| Muse | Proposed the stability/robot/dynamics narrative and an equal-budget failure-family test. See [review](coordination/muse_simscape_review.md). |
+| DeepSeek | Examined geometric bounds, contact mechanics and assumptions; supplied diagnostic checks. See [review](coordination/deepseek_simscape_review.md). |
+| Claude | Challenged single-seed and near-duplicate bias; recommended the five-seed deduplicated benchmark. See [audit](coordination/claude_global_audit.md) and [decision record](coordination/lead_global_audit.md). |
+
+### 4.3 Verification, traceability and responsibility
+
+Reported results are based on archived solver and simulation outputs, with the [regression suite](tests/test_stackguard_regression.py), seeds, protocols and raw logs available for inspection. Known misses (E6), protocol deviations (E2), the null failure-count comparison and conservative rejections remain disclosed. Preserve original AI prompts/replies where available and record the actual generating model/version if known; the frozen pool currently identifies the generator role. The student author is responsible for reviewing, understanding, explaining and reproducing the submitted work, and should confirm that responsibility has been fulfilled before submission.
 
 ---
 

@@ -106,6 +106,36 @@ class TestStackGuardRegression(unittest.TestCase):
             self.assertEqual(row["total_invalid"], 0)
         self.assertEqual(trackc_v2["paired_tests"]["GenAI_vs_Physics"]["distinct_families"]["n_positive"], 5)
 
+    def test_v11_joint_uncertainty_exact_counterexample_and_archives(self):
+        """Verify V1.1 exact rational counterexample (7/10 vs 9/13, gap 1/130) and seed 90254 audit."""
+        from fractions import Fraction as F
+        from experiments.v11_joint_uncertainty.exact_counterexample import verify as verify_exact
+
+        exact_data = json.loads((ROOT / "experiments/v11_joint_uncertainty/exact_counterexample.json").read_text(encoding="utf-8"))
+        out = verify_exact(exact_data)
+        self.assertTrue(out["exact"])
+        self.assertEqual(F(out["nominal_disk_lower"]), F(7, 10))
+        self.assertEqual(F(out["reduced_disk_upper"]), F(9, 13))
+        self.assertEqual(F(out["exact_shortcut_gap_at_least"]), F(1, 130))
+        self.assertEqual(F(out["exact_shortcut_gap_at_least"]) / F(out["reduced_disk_upper"]), F(1, 90))
+
+        rethr = json.loads((ROOT / "experiments/v11_joint_uncertainty/rethreshold.json").read_text(encoding="utf-8"))
+        self.assertEqual(rethr["unique_runs"], 384)
+        self.assertEqual(rethr["counts"]["new"]["tp"], 86)
+        self.assertEqual(rethr["counts"]["new"]["fn"], 0)
+        self.assertEqual(rethr["counts"]["new"]["fp"], 198)
+        self.assertEqual(len(rethr["changed"]), 5)
+
+        ceil_rows = [
+            json.loads(ln)
+            for ln in (ROOT / "experiments/v10_online/offline_ceiling_seed90254.jsonl").read_text(encoding="utf-8").splitlines()
+            if ln.strip()
+        ]
+        self.assertEqual(len(ceil_rows), 96)
+        self.assertEqual(sum(1 for r in ceil_rows if r["status"] == "volume"), 24)
+        self.assertEqual(sum(1 for r in ceil_rows if r["status"] == "no_supported_path"), 20)
+        self.assertEqual(sum(1 for r in ceil_rows if r["status"] == "witness"), 52)
+
 
 if __name__ == "__main__":
     unittest.main()

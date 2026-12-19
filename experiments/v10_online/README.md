@@ -49,5 +49,5 @@ python experiments/v10_online/audit_offline_ceiling.py > /tmp/offline_ceiling_se
 
 ## 3. Honest Scope & Limitations
 
-- Synthetic 4×3×6 grid orders (0.2 m cells) with rigid-box quasi-static evaluation; does not yet include real warehouse datasets (e.g., BED-BPP) or physical robot throughput claims.
-- `v10_cert_forecast` resolves V0.9's forecast-vs-stability trade-off on both suites (preserving 36/96 completions and 484/485 boxes while recovering stability and boosting p05 tail above `v09_reserve`), making it a strong V1.0 candidate pending Advisor gate sign-off.
+- Synthetic 4×3×6 grid orders (0.2 m cells) with rigid-box quasi-static evaluation; real-warehouse prefix validation on BED-BPP (`64 × 8` euro-pallet orders + `±20%` friction/mass sensitivity) is archived separately in [../v10_bedbpp/PROTOCOL.md](../v10_bedbpp/PROTOCOL.md).
+- `v10_cert_forecast` resolves V0.9's forecast-vs-stability trade-off across both suites (preserving 36/96 completions and 484/485 boxes while recovering stability and lifting the `p05` tail above `v09_reserve`).

@@ -1,0 +1,69 @@
+{
+  "unique_runs": 384,
+  "counts": {
+    "old": {
+      "tp": 86,
+      "fp": 193,
+      "fn": 0,
+      "tn": 105
+    },
+    "new": {
+      "tp": 86,
+      "fp": 198,
+      "fn": 0,
+      "tn": 100
+    }
+  },
+  "changed": [
+    {
+      "seed": "2026121802",
+      "method": "GenAI_Hybrid",
+      "eval_idx": "19",
+      "layout": "bridge_0",
+      "a_peak_g": 0.411399842092443,
+      "failed": false,
+      "old": false,
+      "new": true
+    },
+    {
+      "seed": "2026121832",
+      "method": "Adaptive_BO",
+      "eval_idx": "2",
+      "layout": "bridge_1",
+      "a_peak_g": 0.595360866486838,
+      "failed": false,
+      "old": false,
+      "new": true
+    },
+    {
+      "seed": "2026121832",
+      "method": "GenAI_Hybrid",
+      "eval_idx": "13",
+      "layout": "bridge_0",
+      "a_peak_g": 0.411012755186921,
+      "failed": false,
+      "old": false,
+      "new": true
+    },
+    {
+      "seed": "2026121832",
+      "method": "GenAI_Hybrid",
+      "eval_idx": "21",
+      "layout": "bridge_0",
+      "a_peak_g": 0.411602239800039,
+      "failed": false,
+      "old": false,
+      "new": true
+    },
+    {
+      "seed": "2026121832",
+      "method": "GenAI_Hybrid",
+      "eval_idx": "24",
+      "layout": "bridge_0",
+      "a_peak_g": 0.410978794742915,
+      "failed": false,
+      "old": false,
+      "new": true
+    }
+  ]
+}

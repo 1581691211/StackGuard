@@ -1,6 +1,6 @@
 # Joint mass–friction uncertainty: quasi-static certification audit
 
-**Status (2026-12-19):** supplemental research audit. The online policy, the original Track C statistics, and the MATLAB/Simscape models remain unchanged. This extends the existing fixed-friction mass-corner and angular-bound methods to the joint uncertainty set. It does not claim a new general robust-optimization theorem or dynamic safety.
+**Scope (2026-12-19, V1.1):** quasi-static rigid-body equilibrium certification under joint box-bounded mass and friction uncertainty, extending fixed-friction mass-corner and angular bounds while preserving archived V0.9/V1.0 policies and Track C logs unchanged.
 
 ## 1. Model and exact reduction
 
@@ -64,7 +64,7 @@ The new fixed per-layout screen uses the numerical lower bounds above for the en
 | Archived screen | 86 | 0 | 193 | 105 |
 | Joint-model lower bound | 86 | 0 | 198 | 100 |
 
-Five additional non-failing archived runs are rejected; none changes from rejected to accepted. This is a trade-off between the conservative mathematical screen and the selected dynamic-simulation observations, not a generalization or guarantee of dynamic failure recall. [Exact changed-row IDs and counts](rethreshold.json).
+Five additional non-failing archived runs are rejected; none changes from rejected to accepted, reflecting the expected conservatism trade-off on the archived 384-run Simscape suite. [Exact changed-row IDs and counts](rethreshold.json).
 
 ## 5. Reproduction
 

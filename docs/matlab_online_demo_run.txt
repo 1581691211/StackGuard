@@ -1,0 +1,35 @@
+# MATLAB Online Live Execution Log — Run_StackGuard_Demo & V1.1 Opt-In Joint Gate
+# Verified on: MATLAB 26.2.0.3468271 (R2026b) Update 2 (MATLAB Online, Linux x86_64)
+# Optimization Toolbox: Version 26.2 (R2026b)
+# MATLAB License Number: [REDACTED]
+# Source archive tested: https://github.com/1581691211/StackGuard/archive/refs/heads/main.zip (commit 70185b8)
+# Date: 2026-12-19
+
+======================================================================
+  StackGuard Quickstart Demo — MathWorks GSC 2026 (Project #254)
+======================================================================
+
+[1] Frozen diag_band Counterexample (16 directions, native MATLAB linprog)
+    Naive 4-axis score (0/90/180/270 deg) : 0.2625 g  (passes 0.23 g!)
+    Weakest direction (135.0 deg)         : 0.1945 g  (FAILS 0.23 g!)
+    Certified omnidirectional disk        : 0.1907 g  (M * cos(11.25 deg))
+    MATLAB vs Python polyhedral LP parity : 3.03e-13 g  (runtime 1.654 s)
+
+[2] Live Project #254 UR10e Box 5 Stability Gate Decision (a_req = 0.25 g)
+    Box 5 Candidate 1 | cert = 0.1540 g (weak=0 deg) | REJECTED -> Replanning
+    Box 5 Candidate 2 | cert = 0.5543 g (weak=135 deg) | CERTIFIED & SELECTED
+
+[3] Opt-In V1.1 Joint Mass-Friction Gate (native MATLAB linprog)
+    3-box counterexample (mu: 1.5 -> 1.2) : nominal cert = 0.7010 g (exact >= 7/10 = 0.7000 g)
+      Naive shortcut min(M_nom, mu_1)     : 0.7010 g  > reduced outer upper 0.6923 g (exact <= 9/13 = 0.6923 g)
+      V1.1 joint gate at mu_min = 1.2     : 0.6923 g  (certified inner hull lower)
+    diag_band joint (8 mass corners, 0.8*mu) : 0.1945 g (weak=315.0 deg, runtime 1.151 s)
+
+Demo finished! For full 3D Simscape & Track C v2 suites, see README.md.
+6-arg backward compat OK: cert=0.1797 g, hasJoint=0
+-------------------------------------------------------------------------------------
+MATLAB Version: 26.2.0.3468271 (R2026b) Update 2
+MATLAB License Number: [REDACTED]
+Operating System: Linux 7.0.0-1017-aws #18-Ubuntu SMP PREEMPT Tue Oct 27 20:48:19 UTC 2026 x86_64
+-------------------------------------------------------------------------------------
+Optimization Toolbox                                  Version 26.2            (R2026b)
